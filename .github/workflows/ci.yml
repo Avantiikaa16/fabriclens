@@ -40,7 +40,7 @@ jobs:
         with: {name: routing-results, path: results/, if-no-files-found: ignore}
   cluster:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Install the pinned kind release
@@ -51,6 +51,8 @@ jobs:
           curl -sfL "$base/kind-linux-amd64.sha256sum" | sha256sum -c -
           sudo install kind-linux-amd64 /usr/local/bin/kind
       - run: bash scripts/ci-netem.sh
+      - name: Free disk space on the runner (unused preinstalled tools)
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
       - run: bash scripts/setup.sh
       - run: bash scripts/monitoring.sh
       - run: python3 scripts/check_diagnosis.py
