@@ -1,0 +1,626 @@
+{
+  "config": {
+    "runs": 10,
+    "seconds": 1,
+    "same_node": false
+  },
+  "placement": {
+    "bench-client": {
+      "node": "fabriclens-worker2",
+      "ip": "10.244.1.206"
+    },
+    "bench-server": {
+      "node": "fabriclens-worker",
+      "ip": "10.244.3.126"
+    }
+  },
+  "design": "interleaved",
+  "impairment": {
+    "delay_ms": 0,
+    "jitter_ms": 0,
+    "loss_pct": 0,
+    "rate_mbit": 1000.0
+  },
+  "outcome": "inconclusive",
+  "explanation": "Reproduced, but recovery is not proven for ['tcp_throughput_bps'].",
+  "reproduction": [
+    {
+      "metric": "tcp_throughput_bps",
+      "unit": "bit/s",
+      "verdict": "regression",
+      "baseline_median": 9565882784.296124,
+      "candidate_median": 952412295.3301829,
+      "worsening": 0.9004365496832435,
+      "worsening_ci95": [
+        0.8838880687236689,
+        0.9135031098049413
+      ],
+      "threshold": 0.1,
+      "threshold_kind": "relative",
+      "p_value": 4.999750012499375e-05,
+      "n_baseline": 10,
+      "n_candidate": 10,
+      "note": ""
+    }
+  ],
+  "recovery": [
+    {
+      "metric": "tcp_throughput_bps",
+      "unit": "bit/s",
+      "verdict": "inconclusive",
+      "baseline_median": 9565882784.296124,
+      "candidate_median": 9606615511.055904,
+      "worsening": -0.004258125222551332,
+      "worsening_ci95": [
+        -0.2024556465307186,
+        0.15524878149757287
+      ],
+      "threshold": 0.1,
+      "threshold_kind": "relative",
+      "p_value": 0.7384130793460327,
+      "n_baseline": 10,
+      "n_candidate": 10,
+      "note": "a shift as large as the threshold cannot be ruled out; run more repetitions"
+    }
+  ],
+  "legs": {
+    "control": {
+      "qdisc": [
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2"
+      ],
+      "runs": [
+        {
+          "time": "2026-12-23T21:55:25Z",
+          "metrics": {
+            "cpu_sender_pct": 96.1349835598726,
+            "cpu_receiver_pct": 65.549988567793,
+            "tcp_throughput_bps": 8695495070.7278,
+            "tcp_retransmits": 1,
+            "udp_throughput_bps": 199834270.13967234,
+            "udp_jitter_ms": 0.02845430916851481,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.222,
+            "rtt_avg_ms": 0.312,
+            "rtt_max_ms": 0.816
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:55:41Z",
+          "metrics": {
+            "cpu_sender_pct": 98.6070500284428,
+            "cpu_receiver_pct": 67.2555320302229,
+            "tcp_throughput_bps": 11280942948.621313,
+            "tcp_retransmits": 0,
+            "udp_throughput_bps": 199855021.23759145,
+            "udp_jitter_ms": 0.02350644001444978,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.196,
+            "rtt_avg_ms": 0.297,
+            "rtt_max_ms": 0.656
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:55:58Z",
+          "metrics": {
+            "cpu_sender_pct": 97.688173585884,
+            "cpu_receiver_pct": 66.52850151965136,
+            "tcp_throughput_bps": 8208678427.456344,
+            "tcp_retransmits": 554,
+            "udp_throughput_bps": 199749382.69262835,
+            "udp_jitter_ms": 0.023883290414524288,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.222,
+            "rtt_avg_ms": 0.341,
+            "rtt_max_ms": 1.808
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:56:14Z",
+          "metrics": {
+            "cpu_sender_pct": 93.0874327823143,
+            "cpu_receiver_pct": 54.89778968573248,
+            "tcp_throughput_bps": 7012142619.808307,
+            "tcp_retransmits": 2,
+            "udp_throughput_bps": 199706555.94763553,
+            "udp_jitter_ms": 0.0397457272535829,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.22,
+            "rtt_avg_ms": 0.316,
+            "rtt_max_ms": 1.016
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:56:31Z",
+          "metrics": {
+            "cpu_sender_pct": 98.4342032646832,
+            "cpu_receiver_pct": 67.21937413488723,
+            "tcp_throughput_bps": 10751185450.596743,
+            "tcp_retransmits": 1,
+            "udp_throughput_bps": 199658460.87820068,
+            "udp_jitter_ms": 0.024838601095444755,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.192,
+            "rtt_avg_ms": 0.304,
+            "rtt_max_ms": 0.574
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:56:48Z",
+          "metrics": {
+            "cpu_sender_pct": 98.37357302779662,
+            "cpu_receiver_pct": 62.95157356219816,
+            "tcp_throughput_bps": 11764012748.72393,
+            "tcp_retransmits": 3,
+            "udp_throughput_bps": 199749291.3888778,
+            "udp_jitter_ms": 0.024994047813199884,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.219,
+            "rtt_avg_ms": 0.277,
+            "rtt_max_ms": 0.902
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:57:04Z",
+          "metrics": {
+            "cpu_sender_pct": 98.48777637517026,
+            "cpu_receiver_pct": 68.79704656948455,
+            "tcp_throughput_bps": 10849281657.54733,
+            "tcp_retransmits": 0,
+            "udp_throughput_bps": 199901745.80921912,
+            "udp_jitter_ms": 0.04407851252328768,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.173,
+            "rtt_avg_ms": 0.276,
+            "rtt_max_ms": 0.464
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:57:20Z",
+          "metrics": {
+            "cpu_sender_pct": 98.0705069179532,
+            "cpu_receiver_pct": 66.91615675445244,
+            "tcp_throughput_bps": 9751999265.166916,
+            "tcp_retransmits": 0,
+            "udp_throughput_bps": 199839848.87484848,
+            "udp_jitter_ms": 0.04118059959663413,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.177,
+            "rtt_avg_ms": 0.31,
+            "rtt_max_ms": 0.503
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:57:37Z",
+          "metrics": {
+            "cpu_sender_pct": 98.865397662948,
+            "cpu_receiver_pct": 64.0671921921922,
+            "tcp_throughput_bps": 9379766303.42533,
+            "tcp_retransmits": 1,
+            "udp_throughput_bps": 199824469.43941048,
+            "udp_jitter_ms": 0.02325768352930545,
+            "udp_loss_pct": 0.00959278622475898,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.241,
+            "rtt_avg_ms": 0.331,
+            "rtt_max_ms": 0.673
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:57:54Z",
+          "metrics": {
+            "cpu_sender_pct": 97.22564777849773,
+            "cpu_receiver_pct": 61.77712910717563,
+            "tcp_throughput_bps": 7709248400.424226,
+            "tcp_retransmits": 1,
+            "udp_throughput_bps": 199832633.97769916,
+            "udp_jitter_ms": 0.02462161644295199,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.217,
+            "rtt_avg_ms": 0.281,
+            "rtt_max_ms": 0.373
+          },
+          "errors": {}
+        }
+      ]
+    },
+    "suspect_applied": {
+      "qdisc": [
+        "qdisc netem 8005: root refcnt 23 limit 100000 rate 1Gbit seed 430725355483757926",
+        "qdisc netem 8006: root refcnt 23 limit 100000 rate 1Gbit seed 8232616382854786872",
+        "qdisc netem 8007: root refcnt 23 limit 100000 rate 1Gbit seed 17447684619657919917",
+        "qdisc netem 8008: root refcnt 23 limit 100000 rate 1Gbit seed 8782547539192625294",
+        "qdisc netem 8009: root refcnt 23 limit 100000 rate 1Gbit seed 3025088913953309379",
+        "qdisc netem 800a: root refcnt 23 limit 100000 rate 1Gbit seed 7761600237584206947",
+        "qdisc netem 800b: root refcnt 23 limit 100000 rate 1Gbit seed 8054816584495383950",
+        "qdisc netem 800c: root refcnt 23 limit 100000 rate 1Gbit seed 8070052236077672749",
+        "qdisc netem 800d: root refcnt 23 limit 100000 rate 1Gbit seed 9724542034418778424",
+        "qdisc netem 800e: root refcnt 23 limit 100000 rate 1Gbit seed 9184861467782420801"
+      ],
+      "runs": [
+        {
+          "time": "2026-12-23T21:55:31Z",
+          "metrics": {
+            "cpu_sender_pct": 4.374891683482702,
+            "cpu_receiver_pct": 10.125647068848318,
+            "tcp_throughput_bps": 952474565.700955,
+            "tcp_retransmits": 9,
+            "udp_throughput_bps": 199885168.91652378,
+            "udp_jitter_ms": 0.03744473385231451,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.216,
+            "rtt_avg_ms": 0.346,
+            "rtt_max_ms": 2.512
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:55:47Z",
+          "metrics": {
+            "cpu_sender_pct": 5.291556662515567,
+            "cpu_receiver_pct": 11.35292015737817,
+            "tcp_throughput_bps": 953048191.9638305,
+            "tcp_retransmits": 8,
+            "udp_throughput_bps": 199790448.0221287,
+            "udp_jitter_ms": 0.030920259347366943,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.255,
+            "rtt_avg_ms": 0.327,
+            "rtt_max_ms": 0.422
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:56:04Z",
+          "metrics": {
+            "cpu_sender_pct": 3.770766718248207,
+            "cpu_receiver_pct": 8.487178715609867,
+            "tcp_throughput_bps": 951745328.4886233,
+            "tcp_retransmits": 10,
+            "udp_throughput_bps": 199827670.04104567,
+            "udp_jitter_ms": 0.02109735862980408,
+            "udp_loss_pct": 0.033565092304003834,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.214,
+            "rtt_avg_ms": 0.313,
+            "rtt_max_ms": 0.45
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:56:21Z",
+          "metrics": {
+            "cpu_sender_pct": 5.351911418287914,
+            "cpu_receiver_pct": 11.471383503885106,
+            "tcp_throughput_bps": 947590114.035045,
+            "tcp_retransmits": 4,
+            "udp_throughput_bps": 199717463.07801515,
+            "udp_jitter_ms": 0.05925464614458381,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.201,
+            "rtt_avg_ms": 0.283,
+            "rtt_max_ms": 0.45
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:56:37Z",
+          "metrics": {
+            "cpu_sender_pct": 5.847249425656087,
+            "cpu_receiver_pct": 10.819797779601444,
+            "tcp_throughput_bps": 949921202.7769792,
+            "tcp_retransmits": 1,
+            "udp_throughput_bps": 181687309.78415075,
+            "udp_jitter_ms": 0.6365494168793022,
+            "udp_loss_pct": 7.910288703739585,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.22,
+            "rtt_avg_ms": 0.299,
+            "rtt_max_ms": 0.513
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:56:54Z",
+          "metrics": {
+            "cpu_sender_pct": 4.908928413079716,
+            "cpu_receiver_pct": 10.90979726999477,
+            "tcp_throughput_bps": 952662398.9467677,
+            "tcp_retransmits": 3,
+            "udp_throughput_bps": 199725701.92876428,
+            "udp_jitter_ms": 0.03132662445130177,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.204,
+            "rtt_avg_ms": 0.292,
+            "rtt_max_ms": 0.486
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:57:10Z",
+          "metrics": {
+            "cpu_sender_pct": 4.188591624011075,
+            "cpu_receiver_pct": 9.17662383983748,
+            "tcp_throughput_bps": 952350024.9594108,
+            "tcp_retransmits": 4,
+            "udp_throughput_bps": 199864632.56125975,
+            "udp_jitter_ms": 0.02038094223272301,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.217,
+            "rtt_avg_ms": 0.286,
+            "rtt_max_ms": 0.411
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:57:26Z",
+          "metrics": {
+            "cpu_sender_pct": 4.42175990186258,
+            "cpu_receiver_pct": 11.735933441399919,
+            "tcp_throughput_bps": 953375655.0510467,
+            "tcp_retransmits": 6,
+            "udp_throughput_bps": 199708490.90132216,
+            "udp_jitter_ms": 0.02396339352526307,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.227,
+            "rtt_avg_ms": 0.334,
+            "rtt_max_ms": 0.664
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:57:43Z",
+          "metrics": {
+            "cpu_sender_pct": 6.2987414424936565,
+            "cpu_receiver_pct": 13.49920562322469,
+            "tcp_throughput_bps": 947141032.4558767,
+            "tcp_retransmits": 0,
+            "udp_throughput_bps": 198031674.43392178,
+            "udp_jitter_ms": 0.0675618900668049,
+            "udp_loss_pct": 0.019347037484885126,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.235,
+            "rtt_avg_ms": 0.32,
+            "rtt_max_ms": 0.484
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:58:00Z",
+          "metrics": {
+            "cpu_sender_pct": 4.163220539218174,
+            "cpu_receiver_pct": 9.68306136029847,
+            "tcp_throughput_bps": 953202818.912794,
+            "tcp_retransmits": 5,
+            "udp_throughput_bps": 199892175.53822377,
+            "udp_jitter_ms": 0.016686987859399625,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.212,
+            "rtt_avg_ms": 0.333,
+            "rtt_max_ms": 0.532
+          },
+          "errors": {}
+        }
+      ]
+    },
+    "suspect_reverted": {
+      "qdisc": [
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2"
+      ],
+      "runs": [
+        {
+          "time": "2026-12-23T21:55:37Z",
+          "metrics": {
+            "cpu_sender_pct": 98.1214025531779,
+            "cpu_receiver_pct": 64.52790923171098,
+            "tcp_throughput_bps": 10080910951.28435,
+            "tcp_retransmits": 0,
+            "udp_throughput_bps": 199876991.89264748,
+            "udp_jitter_ms": 0.02345580474263912,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.208,
+            "rtt_avg_ms": 0.342,
+            "rtt_max_ms": 0.512
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:55:53Z",
+          "metrics": {
+            "cpu_sender_pct": 97.9254661725498,
+            "cpu_receiver_pct": 63.725182915265066,
+            "tcp_throughput_bps": 8494490277.329943,
+            "tcp_retransmits": 340,
+            "udp_throughput_bps": 199877396.90057766,
+            "udp_jitter_ms": 0.023666035474154027,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.214,
+            "rtt_avg_ms": 0.287,
+            "rtt_max_ms": 0.532
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:56:10Z",
+          "metrics": {
+            "cpu_sender_pct": 98.556119963816,
+            "cpu_receiver_pct": 66.2269142457822,
+            "tcp_throughput_bps": 9803170787.5691,
+            "tcp_retransmits": 0,
+            "udp_throughput_bps": 199848037.2139091,
+            "udp_jitter_ms": 0.016671766175158847,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.202,
+            "rtt_avg_ms": 0.287,
+            "rtt_max_ms": 0.569
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:56:27Z",
+          "metrics": {
+            "cpu_sender_pct": 97.6228644712133,
+            "cpu_receiver_pct": 61.7939101937194,
+            "tcp_throughput_bps": 8450468569.42113,
+            "tcp_retransmits": 3,
+            "udp_throughput_bps": 199528221.43470556,
+            "udp_jitter_ms": 0.021753730091753305,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.211,
+            "rtt_avg_ms": 0.334,
+            "rtt_max_ms": 0.934
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:56:43Z",
+          "metrics": {
+            "cpu_sender_pct": 98.41762626997527,
+            "cpu_receiver_pct": 69.92640817997544,
+            "tcp_throughput_bps": 11833012502.096996,
+            "tcp_retransmits": 2,
+            "udp_throughput_bps": 199518782.45972052,
+            "udp_jitter_ms": 0.04443489934434008,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.21,
+            "rtt_avg_ms": 0.312,
+            "rtt_max_ms": 0.965
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:56:59Z",
+          "metrics": {
+            "cpu_sender_pct": 98.3287249221615,
+            "cpu_receiver_pct": 67.0027565426705,
+            "tcp_throughput_bps": 9270029269.59802,
+            "tcp_retransmits": 0,
+            "udp_throughput_bps": 199814666.8796932,
+            "udp_jitter_ms": 0.04907210963274797,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.204,
+            "rtt_avg_ms": 0.288,
+            "rtt_max_ms": 0.509
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:57:15Z",
+          "metrics": {
+            "cpu_sender_pct": 100.42444635699314,
+            "cpu_receiver_pct": 69.44197123715374,
+            "tcp_throughput_bps": 11692015971.889475,
+            "tcp_retransmits": 1,
+            "udp_throughput_bps": 199828134.9649533,
+            "udp_jitter_ms": 0.04678486759161753,
+            "udp_loss_pct": 0,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.21,
+            "rtt_avg_ms": 0.322,
+            "rtt_max_ms": 0.801
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:57:32Z",
+          "metrics": {
+            "cpu_sender_pct": 98.4694584122499,
+            "cpu_receiver_pct": 61.300474721314714,
+            "tcp_throughput_bps": 8817213832.78394,
+            "tcp_retransmits": 0,
+            "udp_throughput_bps": 199273695.99274695,
+            "udp_jitter_ms": 0.021327607337468905,
+            "udp_loss_pct": 0.3164708702948933,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.217,
+            "rtt_avg_ms": 0.296,
+            "rtt_max_ms": 0.496
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:57:49Z",
+          "metrics": {
+            "cpu_sender_pct": 97.8408743313137,
+            "cpu_receiver_pct": 71.36218738834407,
+            "tcp_throughput_bps": 9700557054.71747,
+            "tcp_retransmits": 0,
+            "udp_throughput_bps": 199345372.77605477,
+            "udp_jitter_ms": 0.0347702494880311,
+            "udp_loss_pct": 0.2589928057553957,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.208,
+            "rtt_avg_ms": 0.282,
+            "rtt_max_ms": 0.458
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-23T21:58:06Z",
+          "metrics": {
+            "cpu_sender_pct": 98.3472013346768,
+            "cpu_receiver_pct": 69.09241395284754,
+            "tcp_throughput_bps": 9512673967.39434,
+            "tcp_retransmits": 0,
+            "udp_throughput_bps": 198500323.43815255,
+            "udp_jitter_ms": 0.02306386037973901,
+            "udp_loss_pct": 0.527451450491489,
+            "ping_loss_pct": 0.0,
+            "rtt_min_ms": 0.223,
+            "rtt_avg_ms": 0.304,
+            "rtt_max_ms": 0.662
+          },
+          "errors": {}
+        }
+      ]
+    }
+  }
+}

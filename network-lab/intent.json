@@ -1,0 +1,26 @@
+{
+  "name": "fabriclens-net",
+  "images": {
+    "router": "quay.io/frrouting/frr:10.6.2",
+    "host": "nicolaka/netshoot:v0.14",
+    "containerlab": "ghcr.io/srl-labs/clab@sha256:402d4b75a5217aa3fde1d944f2b14745c83b151556cc41589517885760ead01d"
+  },
+  "routers": {
+    "r1": {"asn": 65001, "id": 1, "site": 1},
+    "r2": {"asn": 65002, "id": 2},
+    "r3": {"asn": 65003, "id": 3},
+    "r4": {"asn": 65004, "id": 4, "site": 4, "leak": "192.168.99.0/24"}
+  },
+  "links": [
+    {"ends": ["r1", "r2"], "mbit": 100, "delay_ms": 2},
+    {"ends": ["r2", "r4"], "mbit": 100, "delay_ms": 2},
+    {"ends": ["r1", "r3"], "mbit": 40, "delay_ms": 5},
+    {"ends": ["r3", "r4"], "mbit": 40, "delay_ms": 5}
+  ],
+  "policy": {
+    "r1/local_pref/r2": 200,
+    "r1/local_pref/r3": 100,
+    "r4/local_pref/r2": 200,
+    "r4/local_pref/r3": 100
+  }
+}

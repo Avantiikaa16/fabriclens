@@ -1,0 +1,269 @@
+{
+  "assumptions": {
+    "demand_mbit": 50,
+    "growth_pct_per_month": 5,
+    "threshold_pct": 80.0,
+    "horizon_months": 12
+  },
+  "links": [
+    {
+      "name": "r1-r2",
+      "ends": [
+        "r1",
+        "r2"
+      ],
+      "mbit": 100
+    },
+    {
+      "name": "r2-r4",
+      "ends": [
+        "r2",
+        "r4"
+      ],
+      "mbit": 100
+    },
+    {
+      "name": "r1-r3",
+      "ends": [
+        "r1",
+        "r3"
+      ],
+      "mbit": 40
+    },
+    {
+      "name": "r3-r4",
+      "ends": [
+        "r3",
+        "r4"
+      ],
+      "mbit": 40
+    }
+  ],
+  "options": {
+    "Prefer r2": {
+      "measured": [
+        {
+          "offered_mbit": 15,
+          "delivered_mbit": 14.97,
+          "loss_pct": 0,
+          "window_s": 2.54,
+          "links": {
+            "r1-r2": 15.52,
+            "r2-r4": 15.52,
+            "r1-r3": 0.0,
+            "r3-r4": 0.0
+          }
+        },
+        {
+          "offered_mbit": 30,
+          "delivered_mbit": 29.88,
+          "loss_pct": 0,
+          "window_s": 2.51,
+          "links": {
+            "r1-r2": 30.94,
+            "r2-r4": 30.94,
+            "r1-r3": 0.0,
+            "r3-r4": 0.0
+          }
+        },
+        {
+          "offered_mbit": 60,
+          "delivered_mbit": 59.75,
+          "loss_pct": 0,
+          "window_s": 2.51,
+          "links": {
+            "r1-r2": 61.86,
+            "r2-r4": 61.86,
+            "r1-r3": 0.0,
+            "r3-r4": 0.0
+          }
+        },
+        {
+          "offered_mbit": 90,
+          "delivered_mbit": 89.6,
+          "loss_pct": 0,
+          "window_s": 2.67,
+          "links": {
+            "r1-r2": 92.75,
+            "r2-r4": 92.75,
+            "r1-r3": 0.0,
+            "r3-r4": 0.0
+          }
+        }
+      ],
+      "shares": {
+        "r1-r2": 1.0318888888888889,
+        "r2-r4": 1.0318888888888889,
+        "r1-r3": 0.0,
+        "r3-r4": 0.0
+      },
+      "bottleneck": "r1-r2",
+      "max_demand_mbit": 77.5,
+      "months_left": 8.989775731537357,
+      "use_now": {
+        "r1-r2": 0.5159444444444444,
+        "r2-r4": 0.5159444444444444
+      },
+      "use_at_horizon": {
+        "r1-r2": 0.9265620944315289,
+        "r2-r4": 0.9265620944315289
+      }
+    },
+    "Prefer r3": {
+      "measured": [
+        {
+          "offered_mbit": 15,
+          "delivered_mbit": 14.88,
+          "loss_pct": 0,
+          "window_s": 2.9,
+          "links": {
+            "r1-r2": 0.0,
+            "r2-r4": 0.0,
+            "r1-r3": 15.42,
+            "r3-r4": 15.42
+          }
+        },
+        {
+          "offered_mbit": 30,
+          "delivered_mbit": 29.69,
+          "loss_pct": 0,
+          "window_s": 2.82,
+          "links": {
+            "r1-r2": 0.0,
+            "r2-r4": 0.0,
+            "r1-r3": 30.75,
+            "r3-r4": 30.75
+          }
+        },
+        {
+          "offered_mbit": 60,
+          "delivered_mbit": 38.24,
+          "loss_pct": 34.45,
+          "window_s": 2.77,
+          "links": {
+            "r1-r2": 0.0,
+            "r2-r4": 0.0,
+            "r1-r3": 39.6,
+            "r3-r4": 39.6
+          }
+        },
+        {
+          "offered_mbit": 90,
+          "delivered_mbit": 38.25,
+          "loss_pct": 56.2,
+          "window_s": 2.75,
+          "links": {
+            "r1-r2": 0.0,
+            "r2-r4": 0.0,
+            "r1-r3": 39.61,
+            "r3-r4": 39.61
+          }
+        }
+      ],
+      "shares": {
+        "r1-r2": 0.0,
+        "r2-r4": 0.0,
+        "r1-r3": 1.0265,
+        "r3-r4": 1.0265
+      },
+      "bottleneck": "r1-r3",
+      "max_demand_mbit": 31.2,
+      "months_left": 0.0,
+      "use_now": {
+        "r1-r3": 1.2831249999999998,
+        "r3-r4": 1.2831249999999998
+      },
+      "use_at_horizon": {
+        "r1-r3": 2.3043081483271455,
+        "r3-r4": 2.3043081483271455
+      }
+    },
+    "Equal split (ECMP)": {
+      "measured": [
+        {
+          "offered_mbit": 15,
+          "delivered_mbit": 14.94,
+          "loss_pct": 0,
+          "window_s": 2.65,
+          "links": {
+            "r1-r2": 4.84,
+            "r2-r4": 4.84,
+            "r1-r3": 10.65,
+            "r3-r4": 10.65
+          }
+        },
+        {
+          "offered_mbit": 30,
+          "delivered_mbit": 29.69,
+          "loss_pct": 0,
+          "window_s": 2.64,
+          "links": {
+            "r1-r2": 17.29,
+            "r2-r4": 17.29,
+            "r1-r3": 13.47,
+            "r3-r4": 13.46
+          }
+        },
+        {
+          "offered_mbit": 60,
+          "delivered_mbit": 59.57,
+          "loss_pct": 0,
+          "window_s": 2.7,
+          "links": {
+            "r1-r2": 26.98,
+            "r2-r4": 26.98,
+            "r1-r3": 34.7,
+            "r3-r4": 34.7
+          }
+        },
+        {
+          "offered_mbit": 90,
+          "delivered_mbit": 89.08,
+          "loss_pct": 0,
+          "window_s": 2.68,
+          "links": {
+            "r1-r2": 57.63,
+            "r2-r4": 57.63,
+            "r1-r3": 34.59,
+            "r3-r4": 34.59
+          }
+        }
+      ],
+      "shares": {
+        "r1-r2": 0.49724999999999997,
+        "r2-r4": 0.49724999999999997,
+        "r1-r3": 0.5304166666666668,
+        "r3-r4": 0.5303333333333333
+      },
+      "bottleneck": "r1-r3",
+      "max_demand_mbit": 60.3,
+      "months_left": 3.8492454031928474,
+      "use_now": {
+        "r1-r2": 0.24862499999999998,
+        "r2-r4": 0.24862499999999998,
+        "r1-r3": 0.6630208333333335,
+        "r3-r4": 0.6629166666666666
+      },
+      "use_at_horizon": {
+        "r1-r2": 0.44649477905725204,
+        "r2-r4": 0.44649477905725204,
+        "r1-r3": 1.1906901578261313,
+        "r3-r4": 1.1905030894588369
+      }
+    }
+  },
+  "demand_at_horizon_mbit": 89.8,
+  "failure": {
+    "weakest_path": [
+      "r1-r3",
+      "r3-r4"
+    ],
+    "max_demand_mbit": 32.0,
+    "months_left": 0.0
+  },
+  "recommendations": [
+    "Use 'Prefer r2': it carries the most traffic before a link passes 80%, 78 Mbit/s, limited by r1-r2.",
+    "Upgrade r1-r3 and r3-r4 to at least 120 Mbit/s. If the other path fails, these links would already carry more than 80%.",
+    "No routing option alone is enough for 90 Mbit/s in 12 months, so rerouting delays the upgrade but does not replace it."
+  ]
+}

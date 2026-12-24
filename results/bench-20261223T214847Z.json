@@ -1,0 +1,36 @@
+{
+  "config": {
+    "runs": 1,
+    "seconds": 2,
+    "same_node": false
+  },
+  "placement": {
+    "bench-client": {
+      "node": "fabriclens-worker2",
+      "ip": "10.244.1.206"
+    },
+    "bench-server": {
+      "node": "fabriclens-worker",
+      "ip": "10.244.3.126"
+    }
+  },
+  "runs": [
+    {
+      "time": "2026-12-23T21:48:47Z",
+      "metrics": {
+        "cpu_sender_pct": 98.600399586442,
+        "cpu_receiver_pct": 56.5797922002706,
+        "tcp_throughput_bps": 8829112880.94279,
+        "tcp_retransmits": 27,
+        "udp_throughput_bps": 198291202.88706085,
+        "udp_jitter_ms": 0.0350960965897698,
+        "udp_loss_pct": 0.777519138009647,
+        "ping_loss_pct": 0.0,
+        "rtt_min_ms": 0.182,
+        "rtt_avg_ms": 0.265,
+        "rtt_max_ms": 0.578
+      },
+      "errors": {}
+    }
+  ]
+}

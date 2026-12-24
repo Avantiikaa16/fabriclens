@@ -1,0 +1,300 @@
+{
+  "faults": [
+    {
+      "fault": "link-down",
+      "description": "The r1-r2 interface goes down, so both routers notice at once",
+      "probe_ms": 10,
+      "trials": [
+        {
+          "outage_ms": 136.4,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        },
+        {
+          "outage_ms": 135.5,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        },
+        {
+          "outage_ms": 136.7,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        },
+        {
+          "outage_ms": 129.7,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        },
+        {
+          "outage_ms": 126.4,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        }
+      ],
+      "median_outage_ms": 135.5,
+      "always_recovered": true
+    },
+    {
+      "fault": "withdraw",
+      "description": "r4 stops advertising its routes to r2",
+      "probe_ms": 10,
+      "trials": [
+        {
+          "outage_ms": 64.2,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        },
+        {
+          "outage_ms": 54.7,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        },
+        {
+          "outage_ms": 65.7,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        },
+        {
+          "outage_ms": 76.1,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        },
+        {
+          "outage_ms": 61.2,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        }
+      ],
+      "median_outage_ms": 64.2,
+      "always_recovered": true
+    },
+    {
+      "fault": "silent",
+      "description": "The r1-r2 link drops every packet but stays up",
+      "probe_ms": 10,
+      "trials": [
+        {
+          "outage_ms": 2636.3,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        },
+        {
+          "outage_ms": 2148.3,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        },
+        {
+          "outage_ms": 2842.3,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        },
+        {
+          "outage_ms": 3118.7,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        },
+        {
+          "outage_ms": 2539.6,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        }
+      ],
+      "median_outage_ms": 2636.3,
+      "always_recovered": true
+    },
+    {
+      "fault": "silent-bfd",
+      "description": "Same silent failure, with BFD enabled on every router",
+      "probe_ms": 10,
+      "trials": [
+        {
+          "outage_ms": 424.4,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        },
+        {
+          "outage_ms": 399.5,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        },
+        {
+          "outage_ms": 400.7,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        },
+        {
+          "outage_ms": 404.4,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        },
+        {
+          "outage_ms": 395.9,
+          "exit_before": [
+            "r2"
+          ],
+          "exit_after": [
+            "r3"
+          ],
+          "recovered": true,
+          "exit_restored": [
+            "r2"
+          ]
+        }
+      ],
+      "median_outage_ms": 400.7,
+      "always_recovered": true
+    }
+  ]
+}

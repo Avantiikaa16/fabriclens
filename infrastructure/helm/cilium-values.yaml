@@ -1,0 +1,30 @@
+# Baseline Cilium configuration. Experiments change ONE setting from here.
+kubeProxyReplacement: true
+k8sServiceHost: fabriclens-control-plane
+k8sServicePort: 6443
+ipam:
+  mode: kubernetes
+operator:
+  replicas: 1
+hubble:
+  enabled: true
+  relay:
+    enabled: true
+  ui:
+    enabled: true
+  metrics:
+    enabled:
+      - dns
+      - drop:sourceContext=pod;destinationContext=pod
+      - tcp
+      - flow:sourceContext=pod;destinationContext=pod
+      - port-distribution
+prometheus:
+  enabled: true
+# Restart agents when their configuration changes, so an experiment tests the new setting.
+rollOutCiliumPods: true
+# The lab has three nodes; restarting all agents together halves the wait. Not for production.
+updateStrategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxUnavailable: 3

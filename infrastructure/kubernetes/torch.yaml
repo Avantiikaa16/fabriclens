@@ -1,0 +1,70 @@
+# One PyTorch rank per worker node. Gloo picks random ports, so ranks may use any port,
+# but only with each other.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-trainers, namespace: fabriclens-bench}
+spec:
+  podSelector:
+    matchLabels: {role: trainer}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {role: trainer}}}]
+  egress:
+    - to: [{podSelector: {matchLabels: {role: trainer}}}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: torch-rank-0
+  namespace: fabriclens-bench
+  labels: {role: trainer}
+spec:
+  nodeName: fabriclens-worker
+  automountServiceAccountToken: false
+  containers:
+    - name: tools
+      image: fabriclens/torch-comm:0.1
+      imagePullPolicy: Never  # built locally and loaded by scripts/setup.sh
+      command: [sleep, infinity]
+      env:
+        - {name: NODE_NAME, valueFrom: {fieldRef: {fieldPath: spec.nodeName}}}
+        - {name: GLOO_SOCKET_IFNAME, value: eth0}
+      resources:
+        requests: {cpu: 500m, memory: 512Mi}
+        limits: {cpu: "8", memory: 2Gi}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: {drop: [ALL]}
+    # Lets an experiment impair this pod's own eth0 without giving the workload any privilege.
+    - name: netem
+      image: nicolaka/netshoot:v0.14
+      command: [sleep, infinity]
+      resources:
+        requests: {cpu: 10m, memory: 16Mi}
+        limits: {cpu: 200m, memory: 64Mi}
+      securityContext:
+        capabilities: {add: [NET_ADMIN]}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: torch-rank-1
+  namespace: fabriclens-bench
+  labels: {role: trainer}
+spec:
+  nodeName: fabriclens-worker2
+  automountServiceAccountToken: false
+  containers:
+    - name: tools
+      image: fabriclens/torch-comm:0.1
+      imagePullPolicy: Never  # built locally and loaded by scripts/setup.sh
+      command: [sleep, infinity]
+      env:
+        - {name: NODE_NAME, valueFrom: {fieldRef: {fieldPath: spec.nodeName}}}
+        - {name: GLOO_SOCKET_IFNAME, value: eth0}
+      resources:
+        requests: {cpu: 500m, memory: 512Mi}
+        limits: {cpu: "8", memory: 2Gi}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: {drop: [ALL]}

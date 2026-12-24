@@ -1,0 +1,326 @@
+{
+  "config": {
+    "runs": 7,
+    "seconds": 1,
+    "same_node": false
+  },
+  "placement": {
+    "bench-client": {
+      "node": "fabriclens-worker2",
+      "ip": "10.244.2.177"
+    },
+    "bench-server": {
+      "node": "fabriclens-worker",
+      "ip": "10.244.1.159"
+    },
+    "bench-local": {
+      "node": "fabriclens-worker2",
+      "ip": "10.244.2.148"
+    }
+  },
+  "design": "interleaved",
+  "workload": "torch",
+  "impairment": {
+    "delay_ms": 10.0,
+    "jitter_ms": 0.0,
+    "loss_pct": 0.0,
+    "rate_mbit": 0.0
+  },
+  "outcome": "confirmed_and_recovered",
+  "explanation": "The change alone reproduced every symptom and reverting it recovered. Noise hides small differences, but at most 16% of the slowdown can remain.",
+  "reproduction": [
+    {
+      "metric": "allreduce_p50_ms",
+      "unit": "ms",
+      "verdict": "regression",
+      "baseline_median": 5.3739820014016,
+      "candidate_median": 24.89975000025879,
+      "worsening": 3.6333891691048894,
+      "worsening_ci95": [
+        3.223171415575415,
+        4.114092546991703
+      ],
+      "threshold": 0.15,
+      "threshold_kind": "relative",
+      "p_value": 0.0011655011655011655,
+      "n_baseline": 7,
+      "n_candidate": 7,
+      "note": ""
+    },
+    {
+      "metric": "ddp_step_p50_ms",
+      "unit": "ms",
+      "verdict": "regression",
+      "baseline_median": 13.396030000876635,
+      "candidate_median": 28.117782499975874,
+      "worsening": 1.0989638346686181,
+      "worsening_ci95": [
+        0.9682275061105303,
+        1.322018119376143
+      ],
+      "threshold": 0.15,
+      "threshold_kind": "relative",
+      "p_value": 0.0011655011655011655,
+      "n_baseline": 7,
+      "n_candidate": 7,
+      "note": ""
+    }
+  ],
+  "recovery": [
+    {
+      "metric": "allreduce_p50_ms",
+      "unit": "ms",
+      "verdict": "inconclusive",
+      "baseline_median": 5.3739820014016,
+      "candidate_median": 5.48765050007205,
+      "worsening": 0.021151633675141328,
+      "worsening_ci95": [
+        -0.1558727181239323,
+        0.15456932022458467
+      ],
+      "threshold": 0.15,
+      "threshold_kind": "relative",
+      "p_value": 1.0,
+      "n_baseline": 7,
+      "n_candidate": 7,
+      "note": "a shift as large as the threshold cannot be ruled out; run more repetitions"
+    },
+    {
+      "metric": "ddp_step_p50_ms",
+      "unit": "ms",
+      "verdict": "inconclusive",
+      "baseline_median": 13.396030000876635,
+      "candidate_median": 13.287232999573462,
+      "worsening": -0.00812158537238674,
+      "worsening_ci95": [
+        -0.13886621862413787,
+        0.173693296864241
+      ],
+      "threshold": 0.15,
+      "threshold_kind": "relative",
+      "p_value": 1.0,
+      "n_baseline": 7,
+      "n_candidate": 7,
+      "note": "a shift as large as the threshold cannot be ruled out; run more repetitions"
+    }
+  ],
+  "shares": {
+    "applied": {
+      "allreduce_p50_ms": null,
+      "ddp_step_p50_ms": null
+    },
+    "reverted": {
+      "allreduce_p50_ms": 0.042541360980239806,
+      "ddp_step_p50_ms": 0.15805187703616883
+    }
+  },
+  "legs": {
+    "control": {
+      "qdisc": [
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2"
+      ],
+      "runs": [
+        {
+          "time": "2026-12-24T05:50:59Z",
+          "metrics": {
+            "allreduce_p50_ms": 4.634127000826993,
+            "ddp_step_p50_ms": 11.948567500439822
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:51:21Z",
+          "metrics": {
+            "allreduce_p50_ms": 5.253070499747992,
+            "ddp_step_p50_ms": 13.396030000876635
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:51:45Z",
+          "metrics": {
+            "allreduce_p50_ms": 4.893917497611255,
+            "ddp_step_p50_ms": 12.362765501165995
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:52:12Z",
+          "metrics": {
+            "allreduce_p50_ms": 8.433561999481753,
+            "ddp_step_p50_ms": 14.404053499674774
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:52:38Z",
+          "metrics": {
+            "allreduce_p50_ms": 5.405588999565225,
+            "ddp_step_p50_ms": 14.282668498708517
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:53:03Z",
+          "metrics": {
+            "allreduce_p50_ms": 5.3739820014016,
+            "ddp_step_p50_ms": 14.04735449978034
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:53:29Z",
+          "metrics": {
+            "allreduce_p50_ms": 5.85304799824371,
+            "ddp_step_p50_ms": 13.298133000716916
+          },
+          "errors": {}
+        }
+      ]
+    },
+    "suspect_applied": {
+      "qdisc": [
+        "qdisc netem 8027: root refcnt 23 limit 100000 delay 10ms seed 4621232853502536486",
+        "qdisc netem 8028: root refcnt 23 limit 100000 delay 10ms seed 17256654490362442480",
+        "qdisc netem 8029: root refcnt 23 limit 100000 delay 10ms seed 1824314729082737661",
+        "qdisc netem 802a: root refcnt 23 limit 100000 delay 10ms seed 10412262620826663985",
+        "qdisc netem 802b: root refcnt 23 limit 100000 delay 10ms seed 7717164266341367166",
+        "qdisc netem 802c: root refcnt 23 limit 100000 delay 10ms seed 14948354795394126434",
+        "qdisc netem 802d: root refcnt 23 limit 100000 delay 10ms seed 11522348984341361357"
+      ],
+      "runs": [
+        {
+          "time": "2026-12-24T05:51:06Z",
+          "metrics": {
+            "allreduce_p50_ms": 24.163921998479054,
+            "ddp_step_p50_ms": 27.341238001099555
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:51:30Z",
+          "metrics": {
+            "allreduce_p50_ms": 24.18288999979268,
+            "ddp_step_p50_ms": 28.117782499975874
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:51:53Z",
+          "metrics": {
+            "allreduce_p50_ms": 24.71842500017374,
+            "ddp_step_p50_ms": 30.844097498629708
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:52:21Z",
+          "metrics": {
+            "allreduce_p50_ms": 25.027947000126005,
+            "ddp_step_p50_ms": 28.087601998777245
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:52:47Z",
+          "metrics": {
+            "allreduce_p50_ms": 24.89975000025879,
+            "ddp_step_p50_ms": 28.111540999816498
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:53:11Z",
+          "metrics": {
+            "allreduce_p50_ms": 25.76947250054218,
+            "ddp_step_p50_ms": 28.706565499305725
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:53:37Z",
+          "metrics": {
+            "allreduce_p50_ms": 25.14683350091218,
+            "ddp_step_p50_ms": 28.776127499440918
+          },
+          "errors": {}
+        }
+      ]
+    },
+    "suspect_reverted": {
+      "qdisc": [
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2",
+        "qdisc noqueue 0: root refcnt 2"
+      ],
+      "runs": [
+        {
+          "time": "2026-12-24T05:51:15Z",
+          "metrics": {
+            "allreduce_p50_ms": 4.940717497447622,
+            "ddp_step_p50_ms": 11.234255000090343
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:51:39Z",
+          "metrics": {
+            "allreduce_p50_ms": 4.055370000060066,
+            "ddp_step_p50_ms": 12.096651498723077
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:52:04Z",
+          "metrics": {
+            "allreduce_p50_ms": 7.210138501250185,
+            "ddp_step_p50_ms": 16.343045501344022
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:52:31Z",
+          "metrics": {
+            "allreduce_p50_ms": 4.950717000610894,
+            "ddp_step_p50_ms": 15.005078499598312
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:52:56Z",
+          "metrics": {
+            "allreduce_p50_ms": 5.48765050007205,
+            "ddp_step_p50_ms": 14.510094999423018
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:53:22Z",
+          "metrics": {
+            "allreduce_p50_ms": 5.534363499464234,
+            "ddp_step_p50_ms": 13.218694999522995
+          },
+          "errors": {}
+        },
+        {
+          "time": "2026-12-24T05:53:48Z",
+          "metrics": {
+            "allreduce_p50_ms": 5.650366998452228,
+            "ddp_step_p50_ms": 13.287232999573462
+          },
+          "errors": {}
+        }
+      ]
+    }
+  }
+}

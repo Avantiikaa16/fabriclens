@@ -1,0 +1,141 @@
+# Benchmark namespace, workloads and policies: default deny plus explicit allows.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: fabriclens-bench
+  labels:
+    # NET_ADMIN on bench-client is above "baseline", so baseline only warns here.
+    pod-security.kubernetes.io/enforce: privileged
+    pod-security.kubernetes.io/warn: baseline
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny, namespace: fabriclens-bench}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-dns, namespace: fabriclens-bench}
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: kube-system}
+          podSelector:
+            matchLabels: {k8s-app: kube-dns}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-client-egress, namespace: fabriclens-bench}
+spec:
+  podSelector:
+    matchLabels: {role: client}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {role: server}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-server-ingress, namespace: fabriclens-bench}
+spec:
+  podSelector:
+    matchLabels: {role: server}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {role: client}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: bench-server, namespace: fabriclens-bench}
+spec:
+  selector: {role: server, path: cross-node}
+  ports:
+    - {name: iperf-tcp, port: 5201, targetPort: 5201, protocol: TCP}
+    - {name: iperf-udp, port: 5201, targetPort: 5201, protocol: UDP}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: bench-server
+  namespace: fabriclens-bench
+  labels: {role: server, path: cross-node}
+spec:
+  nodeName: fabriclens-worker
+  automountServiceAccountToken: false
+  containers:
+    - name: tools
+      image: nicolaka/netshoot:v0.14
+      command: [iperf3, -s]
+      readinessProbe:
+        exec: {command: [sh, -c, "ss -lnt | grep -q :5201"]}
+    - name: http
+      image: nicolaka/netshoot:v0.14
+      command: [fortio, server, -http-port, "8080", -grpc-port, disabled, -redirect-port, disabled,
+                -udp-port, disabled, -tcp-port, disabled]
+      readinessProbe:
+        tcpSocket: {port: 8080}
+---
+# The same servers on the client's own node, to separate node-to-node cost from pod cost.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: bench-local
+  namespace: fabriclens-bench
+  labels: {role: server, path: same-node}
+spec:
+  nodeName: fabriclens-worker2
+  automountServiceAccountToken: false
+  containers:
+    - name: tools
+      image: nicolaka/netshoot:v0.14
+      command: [iperf3, -s]
+      readinessProbe:
+        exec: {command: [sh, -c, "ss -lnt | grep -q :5201"]}
+    - name: http
+      image: nicolaka/netshoot:v0.14
+      command: [fortio, server, -http-port, "8080", -grpc-port, disabled, -redirect-port, disabled,
+                -udp-port, disabled, -tcp-port, disabled]
+      readinessProbe:
+        tcpSocket: {port: 8080}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: bench-client
+  namespace: fabriclens-bench
+  labels: {role: client}
+spec:
+  nodeName: fabriclens-worker2
+  automountServiceAccountToken: false
+  containers:
+    - name: tools
+      image: nicolaka/netshoot:v0.14
+      command: [sleep, infinity]
+      securityContext:
+        capabilities: {add: [NET_ADMIN]}  # tc, in this pod's own network namespace only
+---
+# Carries no allowed role: used to prove that traffic is denied.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: outsider
+  namespace: fabriclens-bench
+  labels: {role: outsider}
+spec:
+  nodeName: fabriclens-worker2
+  automountServiceAccountToken: false
+  containers:
+    - name: tools
+      image: nicolaka/netshoot:v0.14
+      command: [sleep, infinity]

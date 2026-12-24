@@ -1,0 +1,2124 @@
+{
+  "injected": {
+    "cilium/enable-wireguard": "true",
+    "pod/trainer/resources/limits/cpu": "4"
+  },
+  "placement": {
+    "bench-client": {
+      "node": "fabriclens-worker2",
+      "ip": "10.244.2.177"
+    },
+    "bench-server": {
+      "node": "fabriclens-worker",
+      "ip": "10.244.1.159"
+    },
+    "bench-local": {
+      "node": "fabriclens-worker2",
+      "ip": "10.244.2.148"
+    }
+  },
+  "rounds": 7,
+  "restored": true,
+  "leftover": [],
+  "detection": [
+    {
+      "metric": "tcp_throughput_bps",
+      "unit": "bit/s",
+      "verdict": "regression",
+      "baseline_median": 11674701463.316257,
+      "candidate_median": 260610308.3354459,
+      "worsening": 0.9776773471121019,
+      "worsening_ci95": [
+        0.9754945429358481,
+        0.9780332677508269
+      ],
+      "threshold": 0.1,
+      "threshold_kind": "relative",
+      "p_value": 0.0034965034965034965,
+      "n_baseline": 7,
+      "n_candidate": 7,
+      "note": ""
+    },
+    {
+      "metric": "tcp_retransmits",
+      "unit": "segments",
+      "verdict": "no_regression",
+      "baseline_median": 3.0,
+      "candidate_median": 0.0,
+      "worsening": -3.0,
+      "worsening_ci95": [
+        -202.0,
+        14.0
+      ],
+      "threshold": 50,
+      "threshold_kind": "absolute",
+      "p_value": 0.5827505827505828,
+      "n_baseline": 7,
+      "n_candidate": 7,
+      "note": ""
+    },
+    {
+      "metric": "ping_loss_pct",
+      "unit": "%",
+      "verdict": "no_regression",
+      "baseline_median": 0.0,
+      "candidate_median": 0.0,
+      "worsening": 0.0,
+      "worsening_ci95": [
+        0.0,
+        0.0
+      ],
+      "threshold": 0.5,
+      "threshold_kind": "absolute",
+      "p_value": 1.0,
+      "n_baseline": 7,
+      "n_candidate": 7,
+      "note": ""
+    },
+    {
+      "metric": "rtt_avg_ms",
+      "unit": "ms",
+      "verdict": "regression",
+      "baseline_median": 0.378,
+      "candidate_median": 1.143,
+      "worsening": 2.0238095238095237,
+      "worsening_ci95": [
+        1.5509708737864079,
+        2.5095890410958903
+      ],
+      "threshold": 0.2,
+      "threshold_kind": "relative",
+      "p_value": 0.0034965034965034965,
+      "n_baseline": 7,
+      "n_candidate": 7,
+      "note": ""
+    },
+    {
+      "metric": "allreduce_p50_ms",
+      "unit": "ms",
+      "verdict": "regression",
+      "baseline_median": 4.824315499718068,
+      "candidate_median": 107.40185000031488,
+      "worsening": 21.262609069948144,
+      "worsening_ci95": [
+        20.033557808583907,
+        22.695922404758036
+      ],
+      "threshold": 0.15,
+      "threshold_kind": "relative",
+      "p_value": 0.0034965034965034965,
+      "n_baseline": 7,
+      "n_candidate": 7,
+      "note": ""
+    },
+    {
+      "metric": "ddp_step_p50_ms",
+      "unit": "ms",
+      "verdict": "regression",
+      "baseline_median": 10.531554000408505,
+      "candidate_median": 121.7123320002429,
+      "worsening": 10.556920469241465,
+      "worsening_ci95": [
+        9.143360335496928,
+        11.458994181929906
+      ],
+      "threshold": 0.15,
+      "threshold_kind": "relative",
+      "p_value": 0.0034965034965034965,
+      "n_baseline": 7,
+      "n_candidate": 7,
+      "note": ""
+    }
+  ],
+  "symptoms": [
+    "allreduce_p50_ms",
+    "ddp_step_p50_ms",
+    "rtt_avg_ms",
+    "tcp_throughput_bps"
+  ],
+  "changes": [
+    {
+      "path": "cilium/enable-wireguard",
+      "before": null,
+      "after": "true"
+    },
+    {
+      "path": "cilium/wireguard-persistent-keepalive",
+      "before": null,
+      "after": "0s"
+    },
+    {
+      "path": "pod/trainer/resources/limits/cpu",
+      "before": "8",
+      "after": "4"
+    }
+  ],
+  "suspects": [
+    {
+      "hypothesis": {
+        "change": {
+          "path": "cilium/enable-wireguard",
+          "before": null,
+          "after": "true"
+        },
+        "explained": [
+          "allreduce_p50_ms",
+          "ddp_step_p50_ms",
+          "rtt_avg_ms",
+          "tcp_throughput_bps"
+        ],
+        "unexplained": [],
+        "mechanism": "Pod traffic encryption adds per-packet CPU work and header overhead.",
+        "score": 0.571
+      },
+      "tested": true,
+      "result": {
+        "outcome": "confirmed_and_recovered",
+        "explanation": "The change alone reproduced every symptom and reverting it recovered.",
+        "reproduction": [
+          {
+            "metric": "allreduce_p50_ms",
+            "unit": "ms",
+            "verdict": "regression",
+            "baseline_median": 5.009980499380617,
+            "candidate_median": 113.45208800048567,
+            "worsening": 21.645215488266217,
+            "worsening_ci95": [
+              19.528733735686885,
+              25.817722308100194
+            ],
+            "threshold": 0.15,
+            "threshold_kind": "relative",
+            "p_value": 0.002331002331002331,
+            "n_baseline": 7,
+            "n_candidate": 7,
+            "note": ""
+          },
+          {
+            "metric": "ddp_step_p50_ms",
+            "unit": "ms",
+            "verdict": "regression",
+            "baseline_median": 10.519741001189686,
+            "candidate_median": 116.28185200061125,
+            "worsening": 10.053680122681808,
+            "worsening_ci95": [
+              8.949960940951707,
+              11.127178222633368
+            ],
+            "threshold": 0.15,
+            "threshold_kind": "relative",
+            "p_value": 0.002331002331002331,
+            "n_baseline": 7,
+            "n_candidate": 7,
+            "note": ""
+          },
+          {
+            "metric": "rtt_avg_ms",
+            "unit": "ms",
+            "verdict": "regression",
+            "baseline_median": 0.37,
+            "candidate_median": 1.04,
+            "worsening": 1.810810810810811,
+            "worsening_ci95": [
+              1.4797136038186156,
+              1.9663865546218486
+            ],
+            "threshold": 0.2,
+            "threshold_kind": "relative",
+            "p_value": 0.002331002331002331,
+            "n_baseline": 7,
+            "n_candidate": 7,
+            "note": ""
+          },
+          {
+            "metric": "tcp_throughput_bps",
+            "unit": "bit/s",
+            "verdict": "regression",
+            "baseline_median": 11794210674.5107,
+            "candidate_median": 277597354.2177356,
+            "worsening": 0.9764632528722189,
+            "worsening_ci95": [
+              0.9754918480983135,
+              0.9780477941977493
+            ],
+            "threshold": 0.1,
+            "threshold_kind": "relative",
+            "p_value": 0.002331002331002331,
+            "n_baseline": 7,
+            "n_candidate": 7,
+            "note": ""
+          }
+        ],
+        "recovery": [
+          {
+            "metric": "allreduce_p50_ms",
+            "unit": "ms",
+            "verdict": "no_regression",
+            "baseline_median": 5.009980499380617,
+            "candidate_median": 4.755075000502984,
+            "worsening": -0.05087953913376454,
+            "worsening_ci95": [
+              -0.12817430745546685,
+              0.13453589245611502
+            ],
+            "threshold": 0.15,
+            "threshold_kind": "relative",
+            "p_value": 1.0,
+            "n_baseline": 7,
+            "n_candidate": 7,
+            "note": ""
+          },
+          {
+            "metric": "ddp_step_p50_ms",
+            "unit": "ms",
+            "verdict": "no_regression",
+            "baseline_median": 10.519741001189686,
+            "candidate_median": 10.345884000344086,
+            "worsening": -0.01652673776150375,
+            "worsening_ci95": [
+              -0.10008282651252035,
+              0.04769098739734748
+            ],
+            "threshold": 0.15,
+            "threshold_kind": "relative",
+            "p_value": 0.9527972027972027,
+            "n_baseline": 7,
+            "n_candidate": 7,
+            "note": ""
+          },
+          {
+            "metric": "rtt_avg_ms",
+            "unit": "ms",
+            "verdict": "no_regression",
+            "baseline_median": 0.37,
+            "candidate_median": 0.352,
+            "worsening": -0.04864864864864869,
+            "worsening_ci95": [
+              -0.162291169451074,
+              0.005602240896358549
+            ],
+            "threshold": 0.2,
+            "threshold_kind": "relative",
+            "p_value": 0.4125874125874126,
+            "n_baseline": 7,
+            "n_candidate": 7,
+            "note": ""
+          },
+          {
+            "metric": "tcp_throughput_bps",
+            "unit": "bit/s",
+            "verdict": "no_regression",
+            "baseline_median": 11794210674.5107,
+            "candidate_median": 11842471667.986448,
+            "worsening": -0.004091922283535963,
+            "worsening_ci95": [
+              -0.03336539771804779,
+              0.02717353191103806
+            ],
+            "threshold": 0.1,
+            "threshold_kind": "relative",
+            "p_value": 1.0,
+            "n_baseline": 7,
+            "n_candidate": 7,
+            "note": ""
+          }
+        ],
+        "samples": {
+          "control": {
+            "allreduce_p50_ms": [
+              5.4855630005477,
+              5.254861500361585,
+              4.279056998711894,
+              4.3144114988535875,
+              5.009980499380617,
+              4.361921499366872,
+              5.220804501732346
+            ],
+            "cpu_receiver_pct": [
+              68.25664955483275,
+              66.3691768616822,
+              63.087722101016965,
+              66.9978942746225,
+              68.7523771209409,
+              67.47687404141104,
+              66.52001465521803
+            ],
+            "cpu_sender_pct": [
+              98.6064850584453,
+              97.6595452044746,
+              97.970770571393,
+              98.05496264408745,
+              97.66920033941653,
+              97.97851511876897,
+              97.27706987329462
+            ],
+            "ddp_step_p50_ms": [
+              12.17048699982115,
+              10.41176550097589,
+              10.559855500105186,
+              10.449062499901629,
+              10.48790400091093,
+              11.36652049899567,
+              10.519741001189686
+            ],
+            "ping_loss_pct": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rtt_avg_ms": [
+              0.434,
+              0.383,
+              0.357,
+              0.35,
+              0.419,
+              0.362,
+              0.37
+            ],
+            "rtt_max_ms": [
+              0.739,
+              1.098,
+              0.787,
+              0.689,
+              0.837,
+              0.811,
+              1.157
+            ],
+            "rtt_min_ms": [
+              0.194,
+              0.143,
+              0.206,
+              0.223,
+              0.225,
+              0.203,
+              0.237
+            ],
+            "tcp_retransmit_pct": [
+              9.469010613181375e-05,
+              0.03672841813868028,
+              0.0,
+              9.643665058487793e-05,
+              0.009404236132897752,
+              0.029048891282142154,
+              0.008493989558023099
+            ],
+            "tcp_retransmits": [
+              1,
+              376,
+              0,
+              1,
+              101,
+              311,
+              93
+            ],
+            "tcp_throughput_bps": [
+              11794210674.5107,
+              11431953020.013618,
+              11742034091.521856,
+              11573471685.609463,
+              11993153692.248096,
+              11958151963.227003,
+              12226914989.91101
+            ]
+          },
+          "suspect_applied": {
+            "allreduce_p50_ms": [
+              113.45208800048567,
+              107.17650550213875,
+              124.66197650064714,
+              116.97679949975281,
+              105.66810549971706,
+              115.37830250017578,
+              108.5932120004145
+            ],
+            "cpu_receiver_pct": [
+              30.2345870492439,
+              31.498497431349186,
+              30.83808289768707,
+              30.037599773507306,
+              30.165227206054183,
+              30.659413335454964,
+              29.89161545437983
+            ],
+            "cpu_sender_pct": [
+              4.037177573400067,
+              3.9286492575259886,
+              3.79972822872525,
+              5.152320304203077,
+              4.027729760017167,
+              3.5164384896758447,
+              3.3798418775794343
+            ],
+            "ddp_step_p50_ms": [
+              136.4095864992123,
+              116.28185200061125,
+              112.26680300205771,
+              127.1886810009164,
+              113.09643499953381,
+              126.66423599875998,
+              112.15535399969667
+            ],
+            "ping_loss_pct": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rtt_avg_ms": [
+              1.04,
+              1.059,
+              1.039,
+              0.914,
+              1.055,
+              1.034,
+              1.355
+            ],
+            "rtt_max_ms": [
+              2.913,
+              2.073,
+              2.358,
+              1.695,
+              2.063,
+              2.931,
+              7.945
+            ],
+            "rtt_min_ms": [
+              0.658,
+              0.591,
+              0.641,
+              0.579,
+              0.642,
+              0.625,
+              0.623
+            ],
+            "tcp_retransmit_pct": [
+              0.007531137177438447,
+              0.02035720356495307,
+              0.09204723216869214,
+              0.08966483321844362,
+              0.014459783380681818,
+              0.019569096602792813,
+              0.032534512606534095
+            ],
+            "tcp_retransmits": [
+              2,
+              6,
+              25,
+              23,
+              4,
+              5,
+              9
+            ],
+            "tcp_throughput_bps": [
+              269686135.8274435,
+              301660779.22129637,
+              277597354.2177356,
+              262507812.9113464,
+              283644402.1007848,
+              261768555.06047106,
+              283955035.14932364
+            ]
+          },
+          "suspect_reverted": {
+            "allreduce_p50_ms": [
+              4.551631500362419,
+              4.755075000502984,
+              5.089568499897723,
+              4.794698001205688,
+              4.9487565011077095,
+              4.276336499970057,
+              4.694266999649699
+            ],
+            "cpu_receiver_pct": [
+              67.38709558247207,
+              67.30711827722976,
+              65.8109041820266,
+              66.0425127486333,
+              67.5815492308521,
+              64.38464357284857,
+              69.43584090677626
+            ],
+            "cpu_sender_pct": [
+              97.8580602477225,
+              97.72988814691817,
+              98.74568986559254,
+              98.4292161023281,
+              98.2871240110269,
+              97.9400847960063,
+              98.16302481800726
+            ],
+            "ddp_step_p50_ms": [
+              11.430411997935153,
+              9.841370499998447,
+              10.988082498442964,
+              10.63120250000793,
+              10.345884000344086,
+              9.924246998707531,
+              10.22892699984368
+            ],
+            "ping_loss_pct": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rtt_avg_ms": [
+              0.353,
+              0.35,
+              0.352,
+              0.432,
+              0.343,
+              0.359,
+              0.351
+            ],
+            "rtt_max_ms": [
+              0.637,
+              0.686,
+              0.599,
+              1.73,
+              0.539,
+              0.617,
+              0.828
+            ],
+            "rtt_min_ms": [
+              0.179,
+              0.234,
+              0.195,
+              0.209,
+              0.209,
+              0.222,
+              0.146
+            ],
+            "tcp_retransmit_pct": [
+              0.00048227046277299243,
+              0.000183546610818921,
+              0.009025060708800298,
+              9.267437270559997e-05,
+              0.004531848195317341,
+              0.001414699825982072,
+              0.00037352104901724743
+            ],
+            "tcp_retransmits": [
+              5,
+              2,
+              94,
+              1,
+              48,
+              15,
+              4
+            ],
+            "tcp_throughput_bps": [
+              11578549767.633215,
+              12168445714.445463,
+              11633206739.257212,
+              12049312453.821854,
+              11821230505.186775,
+              11842471667.986448,
+              11959625171.378387
+            ]
+          }
+        },
+        "shares": {
+          "applied": {
+            "allreduce_p50_ms": 1.2142311521209357,
+            "ddp_step_p50_ms": 1.054017433876991,
+            "rtt_avg_ms": 0.9716262975778547,
+            "tcp_throughput_bps": 1.000378905256158
+          },
+          "reverted": {
+            "allreduce_p50_ms": 0.006215502568179392,
+            "ddp_step_p50_ms": 0.004743634849665971,
+            "rtt_avg_ms": 0.003093774823362183,
+            "tcp_throughput_bps": 0.027828524863693995
+          }
+        }
+      }
+    },
+    {
+      "hypothesis": {
+        "change": {
+          "path": "pod/trainer/resources/limits/cpu",
+          "before": "8",
+          "after": "4"
+        },
+        "explained": [
+          "allreduce_p50_ms",
+          "ddp_step_p50_ms",
+          "rtt_avg_ms",
+          "tcp_throughput_bps"
+        ],
+        "unexplained": [],
+        "mechanism": "CPU throttling delays packet processing and gradient reduction.",
+        "score": 0.571
+      },
+      "tested": true,
+      "result": {
+        "outcome": "not_reproduced",
+        "explanation": "Applying the change alone did not reproduce the regression.",
+        "reproduction": [
+          {
+            "metric": "allreduce_p50_ms",
+            "unit": "ms",
+            "verdict": "inconclusive",
+            "baseline_median": 4.663199999413337,
+            "candidate_median": 4.8950319996947655,
+            "worsening": 0.04971521708496204,
+            "worsening_ci95": [
+              -0.06934918835108278,
+              0.156985897703943
+            ],
+            "threshold": 0.15,
+            "threshold_kind": "relative",
+            "p_value": 1.0,
+            "n_baseline": 7,
+            "n_candidate": 7,
+            "note": "a shift as large as the threshold cannot be ruled out; run more repetitions"
+          },
+          {
+            "metric": "ddp_step_p50_ms",
+            "unit": "ms",
+            "verdict": "inconclusive",
+            "baseline_median": 10.318041999198613,
+            "candidate_median": 10.031036999862408,
+            "worsening": -0.027815839415898456,
+            "worsening_ci95": [
+              -0.07399453083997608,
+              0.19262387041700318
+            ],
+            "threshold": 0.15,
+            "threshold_kind": "relative",
+            "p_value": 1.0,
+            "n_baseline": 7,
+            "n_candidate": 7,
+            "note": "a shift as large as the threshold cannot be ruled out; run more repetitions"
+          },
+          {
+            "metric": "rtt_avg_ms",
+            "unit": "ms",
+            "verdict": "no_regression",
+            "baseline_median": 0.408,
+            "candidate_median": 0.37,
+            "worsening": -0.09313725490196073,
+            "worsening_ci95": [
+              -0.1507177033492823,
+              0.05980861244019144
+            ],
+            "threshold": 0.2,
+            "threshold_kind": "relative",
+            "p_value": 1.0,
+            "n_baseline": 7,
+            "n_candidate": 7,
+            "note": ""
+          },
+          {
+            "metric": "tcp_throughput_bps",
+            "unit": "bit/s",
+            "verdict": "no_regression",
+            "baseline_median": 11934541517.2692,
+            "candidate_median": 12122495879.0907,
+            "worsening": -0.015748771039887213,
+            "worsening_ci95": [
+              -0.04948908351771235,
+              0.06784194890397291
+            ],
+            "threshold": 0.1,
+            "threshold_kind": "relative",
+            "p_value": 1.0,
+            "n_baseline": 7,
+            "n_candidate": 7,
+            "note": ""
+          }
+        ],
+        "recovery": [
+          {
+            "metric": "allreduce_p50_ms",
+            "unit": "ms",
+            "verdict": "inconclusive",
+            "baseline_median": 4.663199999413337,
+            "candidate_median": 4.754942998260958,
+            "worsening": 0.019673828885564293,
+            "worsening_ci95": [
+              -0.02957946610868045,
+              0.26624395999400324
+            ],
+            "threshold": 0.15,
+            "threshold_kind": "relative",
+            "p_value": 1.0,
+            "n_baseline": 7,
+            "n_candidate": 7,
+            "note": "a shift as large as the threshold cannot be ruled out; run more repetitions"
+          },
+          {
+            "metric": "ddp_step_p50_ms",
+            "unit": "ms",
+            "verdict": "no_regression",
+            "baseline_median": 10.318041999198613,
+            "candidate_median": 10.54615599787212,
+            "worsening": 0.022108264212456617,
+            "worsening_ci95": [
+              -0.04086849071067834,
+              0.0773434720338759
+            ],
+            "threshold": 0.15,
+            "threshold_kind": "relative",
+            "p_value": 1.0,
+            "n_baseline": 7,
+            "n_candidate": 7,
+            "note": ""
+          },
+          {
+            "metric": "rtt_avg_ms",
+            "unit": "ms",
+            "verdict": "no_regression",
+            "baseline_median": 0.408,
+            "candidate_median": 0.36,
+            "worsening": -0.11764705882352938,
+            "worsening_ci95": [
+              -0.2679425837320574,
+              0.11142061281337058
+            ],
+            "threshold": 0.2,
+            "threshold_kind": "relative",
+            "p_value": 1.0,
+            "n_baseline": 7,
+            "n_candidate": 7,
+            "note": ""
+          },
+          {
+            "metric": "tcp_throughput_bps",
+            "unit": "bit/s",
+            "verdict": "no_regression",
+            "baseline_median": 11934541517.2692,
+            "candidate_median": 11813938119.296282,
+            "worsening": 0.010105406881228346,
+            "worsening_ci95": [
+              -0.03919316929957001,
+              0.0287768139243035
+            ],
+            "threshold": 0.1,
+            "threshold_kind": "relative",
+            "p_value": 1.0,
+            "n_baseline": 7,
+            "n_candidate": 7,
+            "note": ""
+          }
+        ],
+        "samples": {
+          "control": {
+            "allreduce_p50_ms": [
+              4.663199999413337,
+              4.673140501836315,
+              5.387679000705248,
+              4.306071499740938,
+              4.862297499130364,
+              4.2041779997816775,
+              4.606862499713316
+            ],
+            "cpu_receiver_pct": [
+              67.64025560827763,
+              64.80169561579886,
+              65.5151965306147,
+              66.75612183874307,
+              67.642902864698,
+              69.31758842036002,
+              68.76053983946994
+            ],
+            "cpu_sender_pct": [
+              98.2629966371902,
+              98.13035124922273,
+              97.6324645029112,
+              97.28741389109244,
+              98.4502586891223,
+              98.39770998909614,
+              97.6868173105962
+            ],
+            "ddp_step_p50_ms": [
+              9.354711000923999,
+              10.683891001463053,
+              9.90606549930817,
+              10.845315498954733,
+              10.031399500803673,
+              10.318041999198613,
+              10.336025499782409
+            ],
+            "ping_loss_pct": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rtt_avg_ms": [
+              0.423,
+              0.321,
+              0.419,
+              0.359,
+              0.384,
+              0.408,
+              0.418
+            ],
+            "rtt_max_ms": [
+              0.705,
+              0.695,
+              0.753,
+              0.638,
+              0.613,
+              0.689,
+              0.704
+            ],
+            "rtt_min_ms": [
+              0.221,
+              0.177,
+              0.19,
+              0.179,
+              0.184,
+              0.229,
+              0.217
+            ],
+            "tcp_retransmit_pct": [
+              9.180490234711225e-05,
+              0.0,
+              9.417176015086968e-05,
+              9.357688677564047e-05,
+              0.0,
+              0.0,
+              9.630603661117382e-05
+            ],
+            "tcp_retransmits": [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            "tcp_throughput_bps": [
+              12163978670.063908,
+              9824363810.997677,
+              11858116925.632805,
+              11934541517.2692,
+              12042799761.113895,
+              12114059170.250519,
+              11596806518.320295
+            ]
+          },
+          "suspect_applied": {
+            "allreduce_p50_ms": [
+              4.768508501001634,
+              5.164503500054707,
+              4.8950319996947655,
+              4.349062000983395,
+              4.982063999705133,
+              4.341117501098779,
+              5.331245500201476
+            ],
+            "cpu_receiver_pct": [
+              69.5946580176668,
+              65.73941914018684,
+              64.4855157819082,
+              67.0437437353492,
+              67.42713698247294,
+              69.62633722161613,
+              68.22643867976333
+            ],
+            "cpu_sender_pct": [
+              97.87518877187387,
+              98.63281230518797,
+              96.86591157183494,
+              98.0276941337667,
+              97.8562485245647,
+              97.93975222812314,
+              97.51829544718606
+            ],
+            "ddp_step_p50_ms": [
+              10.031036999862408,
+              9.83968499895127,
+              9.893341499264352,
+              11.96368649834767,
+              9.571010501531418,
+              12.79248450009618,
+              10.65844149889017
+            ],
+            "ping_loss_pct": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rtt_avg_ms": [
+              0.371,
+              0.367,
+              0.347,
+              0.395,
+              0.37,
+              0.443,
+              0.355
+            ],
+            "rtt_max_ms": [
+              0.713,
+              0.586,
+              0.938,
+              0.552,
+              0.554,
+              0.846,
+              0.675
+            ],
+            "rtt_min_ms": [
+              0.212,
+              0.207,
+              0.218,
+              0.245,
+              0.247,
+              0.21,
+              0.207
+            ],
+            "tcp_retransmit_pct": [
+              0.0,
+              0.00010680846740123673,
+              9.639307324615905e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.00018426005968191244
+            ],
+            "tcp_retransmits": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              2
+            ],
+            "tcp_throughput_bps": [
+              12249766112.578583,
+              10459804267.000175,
+              11583884164.57272,
+              12170721844.6442,
+              12206545942.395573,
+              11225792755.05963,
+              12122495879.0907
+            ]
+          },
+          "suspect_reverted": {
+            "allreduce_p50_ms": [
+              6.675635500869248,
+              5.323514998963219,
+              4.754942998260958,
+              4.406404999826918,
+              4.719620499599841,
+              4.534911500741146,
+              5.501097499291063
+            ],
+            "cpu_receiver_pct": [
+              63.26712765044038,
+              65.19838211865793,
+              63.75028703213762,
+              69.20329127417104,
+              64.33038553031007,
+              66.9532739019352,
+              63.25830041656848
+            ],
+            "cpu_sender_pct": [
+              98.3705738474511,
+              97.8160375714051,
+              97.6522577966883,
+              97.8696572221437,
+              98.00659948914253,
+              98.55709708867548,
+              97.8044828087331
+            ],
+            "ddp_step_p50_ms": [
+              10.672234999219654,
+              10.88900949980598,
+              9.896109000692377,
+              10.24725650131586,
+              10.54615599787212,
+              10.764975499114371,
+              9.980819500924554
+            ],
+            "ping_loss_pct": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rtt_avg_ms": [
+              0.276,
+              0.306,
+              0.419,
+              0.412,
+              0.399,
+              0.36,
+              0.351
+            ],
+            "rtt_max_ms": [
+              0.738,
+              0.577,
+              1.358,
+              0.792,
+              0.776,
+              0.741,
+              1.15
+            ],
+            "rtt_min_ms": [
+              0.158,
+              0.108,
+              0.167,
+              0.226,
+              0.29,
+              0.199,
+              0.138
+            ],
+            "tcp_retransmit_pct": [
+              9.265827082518894e-05,
+              0.0001900720583567228,
+              9.45306527934725e-05,
+              9.918071001197228e-05,
+              0.03473584998287614,
+              9.228148083308099e-05,
+              0.057785917750344036
+            ],
+            "tcp_retransmits": [
+              1,
+              2,
+              1,
+              1,
+              367,
+              1,
+              625
+            ],
+            "tcp_throughput_bps": [
+              12051322119.52718,
+              11748738971.971853,
+              11813938119.296282,
+              11256509029.713762,
+              11797655054.818014,
+              12101792714.256475,
+              12080134639.331118
+            ]
+          }
+        },
+        "shares": {
+          "applied": {
+            "allreduce_p50_ms": 0.007383190707570388,
+            "ddp_step_p50_ms": 0.018246217822539264,
+            "rtt_avg_ms": 0.02955249085280048,
+            "tcp_throughput_bps": 0.06939093874310055
+          },
+          "reverted": {
+            "allreduce_p50_ms": 5.355381623678704,
+            "ddp_step_p50_ms": null,
+            "rtt_avg_ms": null,
+            "tcp_throughput_bps": null
+          }
+        }
+      }
+    }
+  ],
+  "changes_without_a_rule": [
+    "cilium/wireguard-persistent-keepalive"
+  ],
+  "conclusion": {
+    "text": "Confirmed cause: cilium/enable-wireguard. Reverting it restored performance.",
+    "confirmed": [
+      "cilium/enable-wireguard"
+    ],
+    "confirmed_together": [],
+    "contributing": [],
+    "cleared": [
+      "pod/trainer/resources/limits/cpu"
+    ],
+    "unresolved": [],
+    "untested": []
+  },
+  "raw": {
+    "healthy": [
+      {
+        "time": "2026-12-24T05:15:17Z",
+        "metrics": {
+          "cpu_sender_pct": 97.15144550610903,
+          "cpu_receiver_pct": 65.3433812767198,
+          "tcp_throughput_bps": 11482474832.327013,
+          "tcp_retransmits": 3,
+          "tcp_retransmit_pct": 0.0002917899020979619,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.219,
+          "rtt_avg_ms": 0.464,
+          "rtt_max_ms": 0.82,
+          "allreduce_p50_ms": 5.327359500370221,
+          "ddp_step_p50_ms": 9.82659950022935
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:15:27Z",
+        "metrics": {
+          "cpu_sender_pct": 98.46718099400084,
+          "cpu_receiver_pct": 65.6717445855384,
+          "tcp_throughput_bps": 11628805653.851337,
+          "tcp_retransmits": 202,
+          "tcp_retransmit_pct": 0.01939427939550702,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.194,
+          "rtt_avg_ms": 0.412,
+          "rtt_max_ms": 0.608,
+          "allreduce_p50_ms": 4.719319997093407,
+          "ddp_step_p50_ms": 11.116442999991705
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:15:37Z",
+        "metrics": {
+          "cpu_sender_pct": 98.18335437293196,
+          "cpu_receiver_pct": 65.6487216213923,
+          "tcp_throughput_bps": 11730487503.269175,
+          "tcp_retransmits": 0,
+          "tcp_retransmit_pct": 0.0,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.188,
+          "rtt_avg_ms": 0.352,
+          "rtt_max_ms": 0.767,
+          "allreduce_p50_ms": 5.054039500464569,
+          "ddp_step_p50_ms": 9.76094149882556
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:15:46Z",
+        "metrics": {
+          "cpu_sender_pct": 97.94928753587654,
+          "cpu_receiver_pct": 64.0324308886339,
+          "tcp_throughput_bps": 11855743003.723888,
+          "tcp_retransmits": 152,
+          "tcp_retransmit_pct": 0.014301480419129322,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.226,
+          "rtt_avg_ms": 0.436,
+          "rtt_max_ms": 0.704,
+          "allreduce_p50_ms": 4.355552502602222,
+          "ddp_step_p50_ms": 11.185133500475786
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:15:56Z",
+        "metrics": {
+          "cpu_sender_pct": 98.40438688880377,
+          "cpu_receiver_pct": 68.6313726234564,
+          "tcp_throughput_bps": 11828908400.798086,
+          "tcp_retransmits": 0,
+          "tcp_retransmit_pct": 0.0,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.281,
+          "rtt_avg_ms": 0.378,
+          "rtt_max_ms": 0.691,
+          "allreduce_p50_ms": 4.591925000568153,
+          "ddp_step_p50_ms": 11.27069699941785
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:16:04Z",
+        "metrics": {
+          "cpu_sender_pct": 98.1794632938633,
+          "cpu_receiver_pct": 64.80953113051396,
+          "tcp_throughput_bps": 11674701463.316257,
+          "tcp_retransmits": 362,
+          "tcp_retransmit_pct": 0.034625176816400996,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.166,
+          "rtt_avg_ms": 0.319,
+          "rtt_max_ms": 0.535,
+          "allreduce_p50_ms": 4.833269500522874,
+          "ddp_step_p50_ms": 10.531554000408505
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:16:14Z",
+        "metrics": {
+          "cpu_sender_pct": 97.8834781950122,
+          "cpu_receiver_pct": 66.53265699547455,
+          "tcp_throughput_bps": 11523399919.727312,
+          "tcp_retransmits": 2,
+          "tcp_retransmit_pct": 0.0001938196175665546,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.223,
+          "rtt_avg_ms": 0.365,
+          "rtt_max_ms": 0.614,
+          "allreduce_p50_ms": 4.824315499718068,
+          "ddp_step_p50_ms": 10.211057000560686
+        },
+        "errors": {}
+      }
+    ],
+    "degraded": [
+      {
+        "time": "2026-12-24T05:16:58Z",
+        "metrics": {
+          "cpu_sender_pct": 3.711222023778239,
+          "cpu_receiver_pct": 30.4457221084175,
+          "tcp_throughput_bps": 285861080.0463252,
+          "tcp_retransmits": 28,
+          "tcp_retransmit_pct": 0.10012619786982913,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.699,
+          "rtt_avg_ms": 1.033,
+          "rtt_max_ms": 1.467,
+          "allreduce_p50_ms": 104.71367699938128,
+          "ddp_step_p50_ms": 111.86944849941938
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:17:15Z",
+        "metrics": {
+          "cpu_sender_pct": 3.1293291187887853,
+          "cpu_receiver_pct": 28.312198866155885,
+          "tcp_throughput_bps": 258571953.576798,
+          "tcp_retransmits": 0,
+          "tcp_retransmit_pct": 0.0,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.565,
+          "rtt_avg_ms": 1.143,
+          "rtt_max_ms": 3.87,
+          "allreduce_p50_ms": 106.30443199988804,
+          "ddp_step_p50_ms": 122.42954600151279
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:17:32Z",
+        "metrics": {
+          "cpu_sender_pct": 3.454320211894403,
+          "cpu_receiver_pct": 28.5187717250363,
+          "tcp_throughput_bps": 259842463.64032632,
+          "tcp_retransmits": 0,
+          "tcp_retransmit_pct": 0.0,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.748,
+          "rtt_avg_ms": 1.281,
+          "rtt_max_ms": 8.067,
+          "allreduce_p50_ms": 110.72146900187363,
+          "ddp_step_p50_ms": 125.05536499884329
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:17:49Z",
+        "metrics": {
+          "cpu_sender_pct": 2.7878035457118737,
+          "cpu_receiver_pct": 30.81199785965631,
+          "tcp_throughput_bps": 280555870.083729,
+          "tcp_retransmits": 16,
+          "tcp_retransmit_pct": 0.05826286343864469,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.809,
+          "rtt_avg_ms": 1.154,
+          "rtt_max_ms": 2.511,
+          "allreduce_p50_ms": 111.67860500063398,
+          "ddp_step_p50_ms": 121.22173300122085
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:18:06Z",
+        "metrics": {
+          "cpu_sender_pct": 4.007196614247744,
+          "cpu_receiver_pct": 30.245899846710234,
+          "tcp_throughput_bps": 260610308.3354459,
+          "tcp_retransmits": 6,
+          "tcp_retransmit_pct": 0.023482915923351378,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.678,
+          "rtt_avg_ms": 1.051,
+          "rtt_max_ms": 2.709,
+          "allreduce_p50_ms": 107.40185000031488,
+          "ddp_step_p50_ms": 121.7123320002429
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:18:24Z",
+        "metrics": {
+          "cpu_sender_pct": 5.357449720828545,
+          "cpu_receiver_pct": 31.013023622486152,
+          "tcp_throughput_bps": 284969197.65781945,
+          "tcp_retransmits": 0,
+          "tcp_retransmit_pct": 0.0,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.805,
+          "rtt_avg_ms": 1.614,
+          "rtt_max_ms": 26.047,
+          "allreduce_p50_ms": 108.80989850193146,
+          "ddp_step_p50_ms": 133.39284000176121
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:18:42Z",
+        "metrics": {
+          "cpu_sender_pct": 3.4685206259597368,
+          "cpu_receiver_pct": 29.369772043935992,
+          "tcp_throughput_bps": 257956386.15631467,
+          "tcp_retransmits": 0,
+          "tcp_retransmit_pct": 0.0,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.696,
+          "rtt_avg_ms": 1.119,
+          "rtt_max_ms": 4.491,
+          "allreduce_p50_ms": 104.8877889988944,
+          "ddp_step_p50_ms": 112.75808699792833
+        },
+        "errors": {}
+      }
+    ],
+    "cilium/enable-wireguard:control": [
+      {
+        "time": "2026-12-24T05:20:05Z",
+        "metrics": {
+          "cpu_sender_pct": 98.6064850584453,
+          "cpu_receiver_pct": 68.25664955483275,
+          "tcp_throughput_bps": 11794210674.5107,
+          "tcp_retransmits": 1,
+          "tcp_retransmit_pct": 9.469010613181375e-05,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.194,
+          "rtt_avg_ms": 0.434,
+          "rtt_max_ms": 0.739,
+          "allreduce_p50_ms": 5.4855630005477,
+          "ddp_step_p50_ms": 12.17048699982115
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:22:21Z",
+        "metrics": {
+          "cpu_sender_pct": 97.6595452044746,
+          "cpu_receiver_pct": 66.3691768616822,
+          "tcp_throughput_bps": 11431953020.013618,
+          "tcp_retransmits": 376,
+          "tcp_retransmit_pct": 0.03672841813868028,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.143,
+          "rtt_avg_ms": 0.383,
+          "rtt_max_ms": 1.098,
+          "allreduce_p50_ms": 5.254861500361585,
+          "ddp_step_p50_ms": 10.41176550097589
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:24:35Z",
+        "metrics": {
+          "cpu_sender_pct": 97.970770571393,
+          "cpu_receiver_pct": 63.087722101016965,
+          "tcp_throughput_bps": 11742034091.521856,
+          "tcp_retransmits": 0,
+          "tcp_retransmit_pct": 0.0,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.206,
+          "rtt_avg_ms": 0.357,
+          "rtt_max_ms": 0.787,
+          "allreduce_p50_ms": 4.279056998711894,
+          "ddp_step_p50_ms": 10.559855500105186
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:26:49Z",
+        "metrics": {
+          "cpu_sender_pct": 98.05496264408745,
+          "cpu_receiver_pct": 66.9978942746225,
+          "tcp_throughput_bps": 11573471685.609463,
+          "tcp_retransmits": 1,
+          "tcp_retransmit_pct": 9.643665058487793e-05,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.223,
+          "rtt_avg_ms": 0.35,
+          "rtt_max_ms": 0.689,
+          "allreduce_p50_ms": 4.3144114988535875,
+          "ddp_step_p50_ms": 10.449062499901629
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:29:03Z",
+        "metrics": {
+          "cpu_sender_pct": 97.66920033941653,
+          "cpu_receiver_pct": 68.7523771209409,
+          "tcp_throughput_bps": 11993153692.248096,
+          "tcp_retransmits": 101,
+          "tcp_retransmit_pct": 0.009404236132897752,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.225,
+          "rtt_avg_ms": 0.419,
+          "rtt_max_ms": 0.837,
+          "allreduce_p50_ms": 5.009980499380617,
+          "ddp_step_p50_ms": 10.48790400091093
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:31:17Z",
+        "metrics": {
+          "cpu_sender_pct": 97.97851511876897,
+          "cpu_receiver_pct": 67.47687404141104,
+          "tcp_throughput_bps": 11958151963.227003,
+          "tcp_retransmits": 311,
+          "tcp_retransmit_pct": 0.029048891282142154,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.203,
+          "rtt_avg_ms": 0.362,
+          "rtt_max_ms": 0.811,
+          "allreduce_p50_ms": 4.361921499366872,
+          "ddp_step_p50_ms": 11.36652049899567
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:33:33Z",
+        "metrics": {
+          "cpu_sender_pct": 97.27706987329462,
+          "cpu_receiver_pct": 66.52001465521803,
+          "tcp_throughput_bps": 12226914989.91101,
+          "tcp_retransmits": 93,
+          "tcp_retransmit_pct": 0.008493989558023099,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.237,
+          "rtt_avg_ms": 0.37,
+          "rtt_max_ms": 1.157,
+          "allreduce_p50_ms": 5.220804501732346,
+          "ddp_step_p50_ms": 10.519741001189686
+        },
+        "errors": {}
+      }
+    ],
+    "cilium/enable-wireguard:suspect_applied": [
+      {
+        "time": "2026-12-24T05:20:47Z",
+        "metrics": {
+          "cpu_sender_pct": 4.037177573400067,
+          "cpu_receiver_pct": 30.2345870492439,
+          "tcp_throughput_bps": 269686135.8274435,
+          "tcp_retransmits": 2,
+          "tcp_retransmit_pct": 0.007531137177438447,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.658,
+          "rtt_avg_ms": 1.04,
+          "rtt_max_ms": 2.913,
+          "allreduce_p50_ms": 113.45208800048567,
+          "ddp_step_p50_ms": 136.4095864992123
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:23:03Z",
+        "metrics": {
+          "cpu_sender_pct": 3.9286492575259886,
+          "cpu_receiver_pct": 31.498497431349186,
+          "tcp_throughput_bps": 301660779.22129637,
+          "tcp_retransmits": 6,
+          "tcp_retransmit_pct": 0.02035720356495307,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.591,
+          "rtt_avg_ms": 1.059,
+          "rtt_max_ms": 2.073,
+          "allreduce_p50_ms": 107.17650550213875,
+          "ddp_step_p50_ms": 116.28185200061125
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:25:16Z",
+        "metrics": {
+          "cpu_sender_pct": 3.79972822872525,
+          "cpu_receiver_pct": 30.83808289768707,
+          "tcp_throughput_bps": 277597354.2177356,
+          "tcp_retransmits": 25,
+          "tcp_retransmit_pct": 0.09204723216869214,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.641,
+          "rtt_avg_ms": 1.039,
+          "rtt_max_ms": 2.358,
+          "allreduce_p50_ms": 124.66197650064714,
+          "ddp_step_p50_ms": 112.26680300205771
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:27:30Z",
+        "metrics": {
+          "cpu_sender_pct": 5.152320304203077,
+          "cpu_receiver_pct": 30.037599773507306,
+          "tcp_throughput_bps": 262507812.9113464,
+          "tcp_retransmits": 23,
+          "tcp_retransmit_pct": 0.08966483321844362,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.579,
+          "rtt_avg_ms": 0.914,
+          "rtt_max_ms": 1.695,
+          "allreduce_p50_ms": 116.97679949975281,
+          "ddp_step_p50_ms": 127.1886810009164
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:29:45Z",
+        "metrics": {
+          "cpu_sender_pct": 4.027729760017167,
+          "cpu_receiver_pct": 30.165227206054183,
+          "tcp_throughput_bps": 283644402.1007848,
+          "tcp_retransmits": 4,
+          "tcp_retransmit_pct": 0.014459783380681818,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.642,
+          "rtt_avg_ms": 1.055,
+          "rtt_max_ms": 2.063,
+          "allreduce_p50_ms": 105.66810549971706,
+          "ddp_step_p50_ms": 113.09643499953381
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:31:58Z",
+        "metrics": {
+          "cpu_sender_pct": 3.5164384896758447,
+          "cpu_receiver_pct": 30.659413335454964,
+          "tcp_throughput_bps": 261768555.06047106,
+          "tcp_retransmits": 5,
+          "tcp_retransmit_pct": 0.019569096602792813,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.625,
+          "rtt_avg_ms": 1.034,
+          "rtt_max_ms": 2.931,
+          "allreduce_p50_ms": 115.37830250017578,
+          "ddp_step_p50_ms": 126.66423599875998
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:34:14Z",
+        "metrics": {
+          "cpu_sender_pct": 3.3798418775794343,
+          "cpu_receiver_pct": 29.89161545437983,
+          "tcp_throughput_bps": 283955035.14932364,
+          "tcp_retransmits": 9,
+          "tcp_retransmit_pct": 0.032534512606534095,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.623,
+          "rtt_avg_ms": 1.355,
+          "rtt_max_ms": 7.945,
+          "allreduce_p50_ms": 108.5932120004145,
+          "ddp_step_p50_ms": 112.15535399969667
+        },
+        "errors": {}
+      }
+    ],
+    "cilium/enable-wireguard:suspect_reverted": [
+      {
+        "time": "2026-12-24T05:21:39Z",
+        "metrics": {
+          "cpu_sender_pct": 97.8580602477225,
+          "cpu_receiver_pct": 67.38709558247207,
+          "tcp_throughput_bps": 11578549767.633215,
+          "tcp_retransmits": 5,
+          "tcp_retransmit_pct": 0.00048227046277299243,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.179,
+          "rtt_avg_ms": 0.353,
+          "rtt_max_ms": 0.637,
+          "allreduce_p50_ms": 4.551631500362419,
+          "ddp_step_p50_ms": 11.430411997935153
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:23:52Z",
+        "metrics": {
+          "cpu_sender_pct": 97.72988814691817,
+          "cpu_receiver_pct": 67.30711827722976,
+          "tcp_throughput_bps": 12168445714.445463,
+          "tcp_retransmits": 2,
+          "tcp_retransmit_pct": 0.000183546610818921,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.234,
+          "rtt_avg_ms": 0.35,
+          "rtt_max_ms": 0.686,
+          "allreduce_p50_ms": 4.755075000502984,
+          "ddp_step_p50_ms": 9.841370499998447
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:26:06Z",
+        "metrics": {
+          "cpu_sender_pct": 98.74568986559254,
+          "cpu_receiver_pct": 65.8109041820266,
+          "tcp_throughput_bps": 11633206739.257212,
+          "tcp_retransmits": 94,
+          "tcp_retransmit_pct": 0.009025060708800298,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.195,
+          "rtt_avg_ms": 0.352,
+          "rtt_max_ms": 0.599,
+          "allreduce_p50_ms": 5.089568499897723,
+          "ddp_step_p50_ms": 10.988082498442964
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:28:21Z",
+        "metrics": {
+          "cpu_sender_pct": 98.4292161023281,
+          "cpu_receiver_pct": 66.0425127486333,
+          "tcp_throughput_bps": 12049312453.821854,
+          "tcp_retransmits": 1,
+          "tcp_retransmit_pct": 9.267437270559997e-05,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.209,
+          "rtt_avg_ms": 0.432,
+          "rtt_max_ms": 1.73,
+          "allreduce_p50_ms": 4.794698001205688,
+          "ddp_step_p50_ms": 10.63120250000793
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:30:34Z",
+        "metrics": {
+          "cpu_sender_pct": 98.2871240110269,
+          "cpu_receiver_pct": 67.5815492308521,
+          "tcp_throughput_bps": 11821230505.186775,
+          "tcp_retransmits": 48,
+          "tcp_retransmit_pct": 0.004531848195317341,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.209,
+          "rtt_avg_ms": 0.343,
+          "rtt_max_ms": 0.539,
+          "allreduce_p50_ms": 4.9487565011077095,
+          "ddp_step_p50_ms": 10.345884000344086
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:32:48Z",
+        "metrics": {
+          "cpu_sender_pct": 97.9400847960063,
+          "cpu_receiver_pct": 64.38464357284857,
+          "tcp_throughput_bps": 11842471667.986448,
+          "tcp_retransmits": 15,
+          "tcp_retransmit_pct": 0.001414699825982072,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.222,
+          "rtt_avg_ms": 0.359,
+          "rtt_max_ms": 0.617,
+          "allreduce_p50_ms": 4.276336499970057,
+          "ddp_step_p50_ms": 9.924246998707531
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:35:03Z",
+        "metrics": {
+          "cpu_sender_pct": 98.16302481800726,
+          "cpu_receiver_pct": 69.43584090677626,
+          "tcp_throughput_bps": 11959625171.378387,
+          "tcp_retransmits": 4,
+          "tcp_retransmit_pct": 0.00037352104901724743,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.146,
+          "rtt_avg_ms": 0.351,
+          "rtt_max_ms": 0.828,
+          "allreduce_p50_ms": 4.694266999649699,
+          "ddp_step_p50_ms": 10.22892699984368
+        },
+        "errors": {}
+      }
+    ],
+    "pod/trainer/resources/limits/cpu:control": [
+      {
+        "time": "2026-12-24T05:35:13Z",
+        "metrics": {
+          "cpu_sender_pct": 98.2629966371902,
+          "cpu_receiver_pct": 67.64025560827763,
+          "tcp_throughput_bps": 12163978670.063908,
+          "tcp_retransmits": 1,
+          "tcp_retransmit_pct": 9.180490234711225e-05,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.221,
+          "rtt_avg_ms": 0.423,
+          "rtt_max_ms": 0.705,
+          "allreduce_p50_ms": 4.663199999413337,
+          "ddp_step_p50_ms": 9.354711000923999
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:35:44Z",
+        "metrics": {
+          "cpu_sender_pct": 98.13035124922273,
+          "cpu_receiver_pct": 64.80169561579886,
+          "tcp_throughput_bps": 9824363810.997677,
+          "tcp_retransmits": 0,
+          "tcp_retransmit_pct": 0.0,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.177,
+          "rtt_avg_ms": 0.321,
+          "rtt_max_ms": 0.695,
+          "allreduce_p50_ms": 4.673140501836315,
+          "ddp_step_p50_ms": 10.683891001463053
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:36:15Z",
+        "metrics": {
+          "cpu_sender_pct": 97.6324645029112,
+          "cpu_receiver_pct": 65.5151965306147,
+          "tcp_throughput_bps": 11858116925.632805,
+          "tcp_retransmits": 1,
+          "tcp_retransmit_pct": 9.417176015086968e-05,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.19,
+          "rtt_avg_ms": 0.419,
+          "rtt_max_ms": 0.753,
+          "allreduce_p50_ms": 5.387679000705248,
+          "ddp_step_p50_ms": 9.90606549930817
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:36:46Z",
+        "metrics": {
+          "cpu_sender_pct": 97.28741389109244,
+          "cpu_receiver_pct": 66.75612183874307,
+          "tcp_throughput_bps": 11934541517.2692,
+          "tcp_retransmits": 1,
+          "tcp_retransmit_pct": 9.357688677564047e-05,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.179,
+          "rtt_avg_ms": 0.359,
+          "rtt_max_ms": 0.638,
+          "allreduce_p50_ms": 4.306071499740938,
+          "ddp_step_p50_ms": 10.845315498954733
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:37:17Z",
+        "metrics": {
+          "cpu_sender_pct": 98.4502586891223,
+          "cpu_receiver_pct": 67.642902864698,
+          "tcp_throughput_bps": 12042799761.113895,
+          "tcp_retransmits": 0,
+          "tcp_retransmit_pct": 0.0,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.184,
+          "rtt_avg_ms": 0.384,
+          "rtt_max_ms": 0.613,
+          "allreduce_p50_ms": 4.862297499130364,
+          "ddp_step_p50_ms": 10.031399500803673
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:37:48Z",
+        "metrics": {
+          "cpu_sender_pct": 98.39770998909614,
+          "cpu_receiver_pct": 69.31758842036002,
+          "tcp_throughput_bps": 12114059170.250519,
+          "tcp_retransmits": 0,
+          "tcp_retransmit_pct": 0.0,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.229,
+          "rtt_avg_ms": 0.408,
+          "rtt_max_ms": 0.689,
+          "allreduce_p50_ms": 4.2041779997816775,
+          "ddp_step_p50_ms": 10.318041999198613
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:38:19Z",
+        "metrics": {
+          "cpu_sender_pct": 97.6868173105962,
+          "cpu_receiver_pct": 68.76053983946994,
+          "tcp_throughput_bps": 11596806518.320295,
+          "tcp_retransmits": 1,
+          "tcp_retransmit_pct": 9.630603661117382e-05,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.217,
+          "rtt_avg_ms": 0.418,
+          "rtt_max_ms": 0.704,
+          "allreduce_p50_ms": 4.606862499713316,
+          "ddp_step_p50_ms": 10.336025499782409
+        },
+        "errors": {}
+      }
+    ],
+    "pod/trainer/resources/limits/cpu:suspect_applied": [
+      {
+        "time": "2026-12-24T05:35:23Z",
+        "metrics": {
+          "cpu_sender_pct": 97.87518877187387,
+          "cpu_receiver_pct": 69.5946580176668,
+          "tcp_throughput_bps": 12249766112.578583,
+          "tcp_retransmits": 0,
+          "tcp_retransmit_pct": 0.0,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.212,
+          "rtt_avg_ms": 0.371,
+          "rtt_max_ms": 0.713,
+          "allreduce_p50_ms": 4.768508501001634,
+          "ddp_step_p50_ms": 10.031036999862408
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:35:54Z",
+        "metrics": {
+          "cpu_sender_pct": 98.63281230518797,
+          "cpu_receiver_pct": 65.73941914018684,
+          "tcp_throughput_bps": 10459804267.000175,
+          "tcp_retransmits": 1,
+          "tcp_retransmit_pct": 0.00010680846740123673,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.207,
+          "rtt_avg_ms": 0.367,
+          "rtt_max_ms": 0.586,
+          "allreduce_p50_ms": 5.164503500054707,
+          "ddp_step_p50_ms": 9.83968499895127
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:36:25Z",
+        "metrics": {
+          "cpu_sender_pct": 96.86591157183494,
+          "cpu_receiver_pct": 64.4855157819082,
+          "tcp_throughput_bps": 11583884164.57272,
+          "tcp_retransmits": 1,
+          "tcp_retransmit_pct": 9.639307324615905e-05,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.218,
+          "rtt_avg_ms": 0.347,
+          "rtt_max_ms": 0.938,
+          "allreduce_p50_ms": 4.8950319996947655,
+          "ddp_step_p50_ms": 9.893341499264352
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:36:56Z",
+        "metrics": {
+          "cpu_sender_pct": 98.0276941337667,
+          "cpu_receiver_pct": 67.0437437353492,
+          "tcp_throughput_bps": 12170721844.6442,
+          "tcp_retransmits": 0,
+          "tcp_retransmit_pct": 0.0,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.245,
+          "rtt_avg_ms": 0.395,
+          "rtt_max_ms": 0.552,
+          "allreduce_p50_ms": 4.349062000983395,
+          "ddp_step_p50_ms": 11.96368649834767
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:37:27Z",
+        "metrics": {
+          "cpu_sender_pct": 97.8562485245647,
+          "cpu_receiver_pct": 67.42713698247294,
+          "tcp_throughput_bps": 12206545942.395573,
+          "tcp_retransmits": 0,
+          "tcp_retransmit_pct": 0.0,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.247,
+          "rtt_avg_ms": 0.37,
+          "rtt_max_ms": 0.554,
+          "allreduce_p50_ms": 4.982063999705133,
+          "ddp_step_p50_ms": 9.571010501531418
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:37:58Z",
+        "metrics": {
+          "cpu_sender_pct": 97.93975222812314,
+          "cpu_receiver_pct": 69.62633722161613,
+          "tcp_throughput_bps": 11225792755.05963,
+          "tcp_retransmits": 0,
+          "tcp_retransmit_pct": 0.0,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.21,
+          "rtt_avg_ms": 0.443,
+          "rtt_max_ms": 0.846,
+          "allreduce_p50_ms": 4.341117501098779,
+          "ddp_step_p50_ms": 12.79248450009618
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:38:30Z",
+        "metrics": {
+          "cpu_sender_pct": 97.51829544718606,
+          "cpu_receiver_pct": 68.22643867976333,
+          "tcp_throughput_bps": 12122495879.0907,
+          "tcp_retransmits": 2,
+          "tcp_retransmit_pct": 0.00018426005968191244,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.207,
+          "rtt_avg_ms": 0.355,
+          "rtt_max_ms": 0.675,
+          "allreduce_p50_ms": 5.331245500201476,
+          "ddp_step_p50_ms": 10.65844149889017
+        },
+        "errors": {}
+      }
+    ],
+    "pod/trainer/resources/limits/cpu:suspect_reverted": [
+      {
+        "time": "2026-12-24T05:35:34Z",
+        "metrics": {
+          "cpu_sender_pct": 98.3705738474511,
+          "cpu_receiver_pct": 63.26712765044038,
+          "tcp_throughput_bps": 12051322119.52718,
+          "tcp_retransmits": 1,
+          "tcp_retransmit_pct": 9.265827082518894e-05,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.158,
+          "rtt_avg_ms": 0.276,
+          "rtt_max_ms": 0.738,
+          "allreduce_p50_ms": 6.675635500869248,
+          "ddp_step_p50_ms": 10.672234999219654
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:36:05Z",
+        "metrics": {
+          "cpu_sender_pct": 97.8160375714051,
+          "cpu_receiver_pct": 65.19838211865793,
+          "tcp_throughput_bps": 11748738971.971853,
+          "tcp_retransmits": 2,
+          "tcp_retransmit_pct": 0.0001900720583567228,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.108,
+          "rtt_avg_ms": 0.306,
+          "rtt_max_ms": 0.577,
+          "allreduce_p50_ms": 5.323514998963219,
+          "ddp_step_p50_ms": 10.88900949980598
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:36:35Z",
+        "metrics": {
+          "cpu_sender_pct": 97.6522577966883,
+          "cpu_receiver_pct": 63.75028703213762,
+          "tcp_throughput_bps": 11813938119.296282,
+          "tcp_retransmits": 1,
+          "tcp_retransmit_pct": 9.45306527934725e-05,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.167,
+          "rtt_avg_ms": 0.419,
+          "rtt_max_ms": 1.358,
+          "allreduce_p50_ms": 4.754942998260958,
+          "ddp_step_p50_ms": 9.896109000692377
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:37:06Z",
+        "metrics": {
+          "cpu_sender_pct": 97.8696572221437,
+          "cpu_receiver_pct": 69.20329127417104,
+          "tcp_throughput_bps": 11256509029.713762,
+          "tcp_retransmits": 1,
+          "tcp_retransmit_pct": 9.918071001197228e-05,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.226,
+          "rtt_avg_ms": 0.412,
+          "rtt_max_ms": 0.792,
+          "allreduce_p50_ms": 4.406404999826918,
+          "ddp_step_p50_ms": 10.24725650131586
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:37:37Z",
+        "metrics": {
+          "cpu_sender_pct": 98.00659948914253,
+          "cpu_receiver_pct": 64.33038553031007,
+          "tcp_throughput_bps": 11797655054.818014,
+          "tcp_retransmits": 367,
+          "tcp_retransmit_pct": 0.03473584998287614,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.29,
+          "rtt_avg_ms": 0.399,
+          "rtt_max_ms": 0.776,
+          "allreduce_p50_ms": 4.719620499599841,
+          "ddp_step_p50_ms": 10.54615599787212
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:38:09Z",
+        "metrics": {
+          "cpu_sender_pct": 98.55709708867548,
+          "cpu_receiver_pct": 66.9532739019352,
+          "tcp_throughput_bps": 12101792714.256475,
+          "tcp_retransmits": 1,
+          "tcp_retransmit_pct": 9.228148083308099e-05,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.199,
+          "rtt_avg_ms": 0.36,
+          "rtt_max_ms": 0.741,
+          "allreduce_p50_ms": 4.534911500741146,
+          "ddp_step_p50_ms": 10.764975499114371
+        },
+        "errors": {}
+      },
+      {
+        "time": "2026-12-24T05:38:40Z",
+        "metrics": {
+          "cpu_sender_pct": 97.8044828087331,
+          "cpu_receiver_pct": 63.25830041656848,
+          "tcp_throughput_bps": 12080134639.331118,
+          "tcp_retransmits": 625,
+          "tcp_retransmit_pct": 0.057785917750344036,
+          "ping_loss_pct": 0.0,
+          "rtt_min_ms": 0.138,
+          "rtt_avg_ms": 0.351,
+          "rtt_max_ms": 1.15,
+          "allreduce_p50_ms": 5.501097499291063,
+          "ddp_step_p50_ms": 9.980819500924554
+        },
+        "errors": {}
+      }
+    ]
+  }
+}

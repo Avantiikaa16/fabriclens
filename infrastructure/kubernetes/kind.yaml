@@ -1,0 +1,17 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: fabriclens
+networking:
+  disableDefaultCNI: true   # Cilium is the CNI
+  kubeProxyMode: none       # Cilium replaces kube-proxy
+# kind defaults to v1.37, but Cilium 1.20 documents support for 1.33 to 1.36.
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.36.4@sha256:099e049362a1526b2db71494e1947aae99bd16290d7c895f2b7ea312e3cbfaed
+    extraPortMappings:  # Grafana and Prometheus, reachable from this machine only
+      - {containerPort: 30300, hostPort: 3000, listenAddress: 127.0.0.1}
+      - {containerPort: 30090, hostPort: 9090, listenAddress: 127.0.0.1}
+  - role: worker
+    image: kindest/node:v1.36.4@sha256:099e049362a1526b2db71494e1947aae99bd16290d7c895f2b7ea312e3cbfaed
+  - role: worker
+    image: kindest/node:v1.36.4@sha256:099e049362a1526b2db71494e1947aae99bd16290d7c895f2b7ea312e3cbfaed
