@@ -78,9 +78,3 @@ bash scripts/teardown.sh
 - **Correlation only ranks suspects.** A change is called the cause only after an A-B-A test:
   measure, apply the change alone, revert it, and measure again.
 - **Missing data stays missing.** It is never recorded as zero.
-
-Start with [docs/DEMO.md](docs/DEMO.md), a five-minute walkthrough, and
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). See also [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md),
-[docs/ROUTING.md](docs/ROUTING.md) for the router lab, [docs/HPC.md](docs/HPC.md) for AI
-networking, [docs/CONCEPTS.md](docs/CONCEPTS.md) for interview preparation, [docs/PLAN.md](docs/PLAN.md) for the roadmap and limits, and
-[docs/PRIOR_ART.md](docs/PRIOR_ART.md) for how this relates to existing tools.
