@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Break the lab in known ways and check that `fabriclens check` names each fault.
 
 Run from the project folder: PYTHONPATH=backend python3 scripts/check_diagnosis.py

@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   unit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -14,7 +14,7 @@ jobs:
       - run: pytest -q -n auto
       - run: shellcheck -x scripts/*.sh
   frontend:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,14 +22,13 @@ jobs:
       - run: npm ci && npm run build
         working-directory: frontend
   routing:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: sudo apt-get update && sudo apt-get install -y "linux-modules-extra-$(uname -r)"
-      - run: sudo modprobe -a sch_netem
+      - run: bash scripts/ci-netem.sh
       - run: pip install -e .
       - run: fabriclens net deploy
       - run: fabriclens net failover --trials 1
@@ -40,7 +39,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with: {name: routing-results, path: results/, if-no-files-found: ignore}
   cluster:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -51,8 +50,7 @@ jobs:
           curl -sfLO "$base/kind-linux-amd64"
           curl -sfL "$base/kind-linux-amd64.sha256sum" | sha256sum -c -
           sudo install kind-linux-amd64 /usr/local/bin/kind
-      # Azure runner kernels ship sch_netem in a separate package.
-      - run: sudo apt-get update && sudo apt-get install -y "linux-modules-extra-$(uname -r)"
+      - run: bash scripts/ci-netem.sh
       - run: bash scripts/setup.sh
       - run: bash scripts/monitoring.sh
       - run: python3 scripts/check_diagnosis.py
