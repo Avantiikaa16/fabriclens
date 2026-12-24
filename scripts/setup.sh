@@ -6,7 +6,8 @@ source scripts/versions.env
 bash scripts/preflight.sh
 ctx="kind-$CLUSTER"
 
-if ! kind get clusters | grep -qx "$CLUSTER"; then
+clusters=$(kind get clusters)
+if ! grep -qx "$CLUSTER" <<<"$clusters"; then
   kind create cluster --config infrastructure/kubernetes/kind.yaml
 fi
 helm upgrade --install cilium cilium --repo https://helm.cilium.io --version "$CILIUM_VERSION" \

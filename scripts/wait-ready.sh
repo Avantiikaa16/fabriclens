@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Wait until the lab is usable, for example after WSL or Docker restarted.
 set -euo pipefail
+# shellcheck source=scripts/versions.env
 source "$(dirname "$0")/versions.env"
 k() { kubectl --context "kind-$CLUSTER" "$@"; }
 for _ in $(seq 60); do
