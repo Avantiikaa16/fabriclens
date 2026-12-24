@@ -150,6 +150,13 @@ missing Service, a wrong port, a wrong selector, a wrong target port, blocked DN
 and exposed two bugs in the rules, now fixed. The "backends not ready" and "unexplained
 timeout" rules have only unit tests.
 
+## Repeated on another machine
+
+GitHub Actions run 51525977762 repeated part of this on a clean 2-CPU virtual machine. All
+diagnosis checks passed there. Same-node TCP was about 30 Gbit/s and cross-node about 14.6. In an
+earlier run with one trial per failure, outages were 122, 59, 2774 and 364 ms, in the order of
+the failover table. The Kubernetes incident itself was not repeated there.
+
 ## First attempt at the Kubernetes incident (superseded)
 
 `fabriclens incident --runs 7` turned on WireGuard encryption and lowered the trainer CPU

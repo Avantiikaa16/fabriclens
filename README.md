@@ -18,7 +18,7 @@ changed, does that change alone reproduce the problem, and did reverting it fix 
 | PyTorch all-reduce and DDP benchmark (Gloo, CPU) | Runs across two worker nodes |
 | Blind incident investigation | Confirmed the staged cause, cleared the decoy, verified recovery |
 | API and web interface | Work against the live cluster |
-| GitHub Actions workflow | Written, not yet run |
+| GitHub Actions workflow | Passes; builds and tests both labs on a clean machine |
 | BGP routing lab: 4 routers, IPv4 and IPv6, policies, filtering, ECMP | Runs; 12 live checks pass |
 | Routing investigation with fix verification and approval report | Confirmed a staged cause |
 | Failover timing and capacity planning | Measured |

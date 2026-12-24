@@ -16,8 +16,10 @@ passed on a real cluster and the output is saved in `results/`.
 | 8 | Optional: Soft-RoCE, Terraform | Capability detection passes; paid resources need explicit approval |
 
 Status on 2026-12-24: milestones 0 to 7 have passed their exit tests. The lab was also deleted
-and rebuilt from nothing in 5 minutes with downloaded images already cached. Milestone 8 is
-open: Soft-RoCE needs a different kernel, and Terraform has not been started.
+and rebuilt from nothing in 5 minutes with downloaded images already cached, and GitHub Actions
+builds it on a clean machine with nothing cached. Milestone 8 is
+open: Terraform has not been started, and Soft-RoCE needs a different kernel on this laptop. The
+kernel of the GitHub runner does have the `rdma_rxe` module, so that lab could run there.
 
 Added on 2026-12-23: the BGP routing lab, failover timing, capacity planning and routing
 investigation are complete and measured. The full loop, including a verified fix, works there.
