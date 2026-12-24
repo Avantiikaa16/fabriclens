@@ -19,5 +19,5 @@ for _ in $(seq 30); do
 done
 [ "${up:-0}" = 6 ] || { echo "FAIL  ${up:-0} of 6 targets are scraped"; exit 1; }
 echo "ok    Prometheus scrapes 6 of 6 targets: http://localhost:9090"
-curl -sf http://127.0.0.1:3000/api/health >/dev/null
+curl -sSf --retry 20 --retry-delay 2 --retry-all-errors http://127.0.0.1:3000/api/health >/dev/null
 echo "ok    Grafana dashboard: http://localhost:3000"
