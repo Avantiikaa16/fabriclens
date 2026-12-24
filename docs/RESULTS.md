@@ -152,10 +152,11 @@ timeout" rules have only unit tests.
 
 ## Repeated on another machine
 
-GitHub Actions run 51525977762 repeated part of this on a clean 2-CPU virtual machine. All
-diagnosis checks passed there. Same-node TCP was about 30 Gbit/s and cross-node about 14.6. In an
-earlier run with one trial per failure, outages were 122, 59, 2774 and 364 ms, in the order of
-the failover table. The Kubernetes incident itself was not repeated there.
+GitHub Actions run 51540280590 repeated part of this on a clean 2-CPU virtual machine. All
+diagnosis checks passed there. Median TCP was 31.6 Gbit/s on the same node and 15.5 across nodes.
+With one trial per failure, outages were 133, 59, 2502 and 352 ms, in the order of the failover
+table, and the routing incident again ended with a recommendation to approve the fix.
+The Kubernetes incident itself was not repeated there.
 
 ## First attempt at the Kubernetes incident (superseded)
 
