@@ -12,6 +12,7 @@ k exec bench-client -- nc -zw3 bench-server 5201
 echo "ok    allowed: client reaches server by DNS name"
 
 # Resolve first, so a DNS failure cannot pass for a policy denial.
+# shellcheck disable=SC2016  # the pod's shell expands this, not ours
 k exec outsider -- sh -c 'test -n "$(dig +short bench-server.fabriclens-bench.svc.cluster.local)"'
 if k exec outsider -- nc -zw3 bench-server 5201; then
   echo "FAIL  outsider reached the server"; exit 1

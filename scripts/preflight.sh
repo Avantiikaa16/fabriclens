@@ -28,5 +28,7 @@ mem=$(awk '/MemAvailable/ {print int($2/1048576)}' /proc/meminfo)
 if [ "$mem" -ge 6 ]; then ok "${mem} GiB memory available"; else bad "${mem} GiB memory available; need 6"; fi
 disk=$(df -Pk / | awk 'NR==2 {print int($4/1048576)}')
 if [ "$disk" -ge 15 ]; then ok "${disk} GiB disk free"; else bad "${disk} GiB disk free; need 15"; fi
-if [ "$(nproc)" -ge 4 ]; then ok "$(nproc) CPUs"; else bad "$(nproc) CPUs; need 4"; fi
+if [ "$(nproc)" -ge 4 ]; then ok "$(nproc) CPUs"
+elif [ "$(nproc)" -ge 2 ]; then warn "$(nproc) CPUs: the lab runs, but measurements will be noisy; use 4 or more"
+else bad "$(nproc) CPU; need 2"; fi
 exit $fail
